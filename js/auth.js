@@ -238,15 +238,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 4. Seleção de ramo na tela de Onboarding (onboarding.html)
   const opcoesRamo = document.querySelectorAll('.card-option[data-ramo]');
+  const onboardingSeletor = document.getElementById('onboarding-seletor');
+  const onboardingEmDesenvolvimento = document.getElementById('onboarding-em-desenvolvimento');
+  const tituloEmDesenvolvimento = document.getElementById('titulo-em-desenvolvimento');
+  const btnVoltarSeletor = document.getElementById('btn-voltar-seletor');
+
+  const RAMOS_EM_DESENVOLVIMENTO = {
+    mecanica: 'Oficina Mecânica',
+    marcenaria: 'Marceneiro'
+  };
+
   opcoesRamo.forEach((opcao) => {
     opcao.addEventListener('click', () => {
       const ramo = opcao.dataset.ramo;
-      if (!ramo || !NICHOS_CONFIG[ramo]) return;
 
-      sessionStorage.setItem('ramo_provisorio', ramo);
-      OrcaStorage.set(STORAGE_KEYS.CATALOGO, NICHOS_CONFIG[ramo].catalogoInicial);
-      window.location.href = 'cadastro.html';
+      if (ramo === 'assistencia') {
+        sessionStorage.setItem('ramo_provisorio', 'assistencia');
+        OrcaStorage.set(STORAGE_KEYS.CATALOGO, NICHOS_CONFIG.assistencia.catalogoInicial);
+        window.location.href = 'cadastro.html';
+        return;
+      }
+
+      if (RAMOS_EM_DESENVOLVIMENTO[ramo]) {
+        if (tituloEmDesenvolvimento) {
+          tituloEmDesenvolvimento.textContent = `Adaptação para ${RAMOS_EM_DESENVOLVIMENTO[ramo]} em desenvolvimento`;
+        }
+        onboardingSeletor?.classList.add('hidden');
+        onboardingEmDesenvolvimento?.classList.remove('hidden');
+      }
     });
+  });
+
+  btnVoltarSeletor?.addEventListener('click', () => {
+    onboardingEmDesenvolvimento?.classList.add('hidden');
+    onboardingSeletor?.classList.remove('hidden');
   });
 
   // 6. Cadastro em 2 Etapas (cadastro.html)

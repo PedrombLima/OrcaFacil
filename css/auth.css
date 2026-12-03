@@ -303,9 +303,19 @@ body.dark-mode .btn-tema-auth {
 }
 
 .card-option-content {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
+}
+
+.card-option-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
 .card-option-title {
@@ -315,10 +325,67 @@ body.dark-mode .btn-tema-auth {
     line-height: 1.35;
 }
 
+.badge-ramo {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.badge-disponivel {
+    background-color: var(--badge-aprovado-bg);
+    color: var(--badge-aprovado-txt);
+}
+
+.badge-em-breve {
+    background-color: var(--badge-pendente-bg);
+    color: var(--badge-pendente-txt);
+}
+
 .card-option-desc {
     font-size: 0.8125rem;
     color: var(--texto-secundario);
     line-height: 1.4;
+}
+
+/* Estado informativo de expansão (Em desenvolvimento) */
+.onboarding-dev {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 0 4px;
+}
+
+.onboarding-dev-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background-color: var(--cor-marca-suave);
+    color: var(--cor-marca);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.onboarding-dev-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--texto-principal);
+    margin-bottom: 10px;
+}
+
+.onboarding-dev-text {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--texto-secundario);
+    margin-bottom: 24px;
 }
 
 /* ==========================================================================
