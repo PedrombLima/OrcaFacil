@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrçaFácil — Escolha sua área de atuação</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+    <div class="app-container auth-container">
+        <header class="auth-topbar auth-topbar--between">
+            <a
+                href="index.html"
+                class="btn-voltar-auth"
+                aria-label="Voltar para o login"
+                title="Voltar"
+            >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+
+            <button
+                type="button"
+                id="btn-tema"
+                class="btn-tema-auth"
+                aria-label="Alternar tema claro e escuro"
+                title="Alternar tema"
+            >
+                <svg id="icone-tema" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <main class="onboarding-main">
+            <section class="card onboarding-card" aria-labelledby="titulo-onboarding">
+                <h1 id="titulo-onboarding" class="onboarding-title">Bem-vindo ao OrçaFácil</h1>
+                <p class="onboarding-subtitle">
+                    Escolha sua área de atuação para adaptarmos seu catálogo e documentos
+                </p>
+
+                <div class="onboarding-options">
+                    <button type="button" class="card-option" data-ramo="assistencia">
+                        <span class="card-option-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="3" width="11" height="18" rx="2" ry="2"></rect>
+                                <line x1="9.5" y1="17.5" x2="9.51" y2="17.5"></line>
+                                <path d="M20.5 7.5a3 3 0 0 0-3.8 3.8l-2.7 2.7a1.2 1.2 0 1 0 1.7 1.7l2.7-2.7a3 3 0 0 0 3.8-3.8l-1.5 1.5-1.7-1.7 1.5-1.5z"></path>
+                            </svg>
+                        </span>
+                        <span class="card-option-content">
+                            <span class="card-option-title">Assistência Técnica</span>
+                            <span class="card-option-desc">Celulares, notebooks e eletrônicos</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="card-option" data-ramo="mecanica">
+                        <span class="card-option-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13"></path>
+                                <path d="M3 13h18v4a1 1 0 0 1-1 1h-1a1.5 1.5 0 0 1-3 0H8a1.5 1.5 0 0 1-3 0H4a1 1 0 0 1-1-1v-4z"></path>
+                                <circle cx="6.5" cy="15.5" r="0.8"></circle>
+                                <circle cx="17.5" cy="15.5" r="0.8"></circle>
+                            </svg>
+                        </span>
+                        <span class="card-option-content">
+                            <span class="card-option-title">Oficina Mecânica</span>
+                            <span class="card-option-desc">Manutenção automotiva e serviços veiculares</span>
+                        </span>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

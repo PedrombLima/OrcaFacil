@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrçaFácil — Entrar</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+    <div class="app-container auth-container">
+        <header class="auth-topbar">
+            <button
+                type="button"
+                id="btn-tema"
+                class="btn-tema-auth"
+                aria-label="Alternar tema claro e escuro"
+                title="Alternar tema"
+            >
+                <svg id="icone-tema" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <main class="auth-main">
+            <section class="auth-brand" aria-label="Identidade OrçaFácil">
+                <h1 class="auth-logo">Orça<span>Fácil</span></h1>
+                <p class="auth-subtitle">Orçamentos rápidos na palma da mão</p>
+            </section>
+
+            <section class="card auth-card" aria-labelledby="titulo-login">
+                <h2 id="titulo-login" class="card-title auth-card-title">Entrar na sua conta</h2>
+
+                <form id="form-login" novalidate>
+                    <div class="form-group">
+                        <label for="email" class="form-label">E-mail</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-input"
+                            placeholder="seuemail@exemplo.com"
+                            autocomplete="email"
+                            required
+                        >
+                        <p id="erro-email" class="form-error" role="alert"></p>
+                    </div>
+
+                    <div class="form-group auth-senha-group">
+                        <label for="senha" class="form-label">Senha</label>
+                        <div class="input-password-wrapper">
+                            <input
+                                type="password"
+                                id="senha"
+                                name="senha"
+                                class="form-input input-password"
+                                placeholder="••••••••"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                id="btn-toggle-senha"
+                                class="btn-toggle-senha"
+                                aria-label="Mostrar senha"
+                                aria-pressed="false"
+                            >
+                                <svg id="icone-olho" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="erro-senha" class="form-error" role="alert"></p>
+                    </div>
+
+                    <div class="auth-forgot-wrapper">
+                        <a href="recuperar-senha.html" id="link-esqueci-senha" class="auth-forgot-link">Esqueci minha senha</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full auth-submit-btn">Entrar</button>
+                </form>
+            </section>
+
+            <footer class="auth-footer">
+                <p>Ainda não tem conta? <a href="onboarding.html" class="auth-footer-link">Criar cadastro</a></p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
