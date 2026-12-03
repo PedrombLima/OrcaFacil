@@ -38,39 +38,86 @@
 
         <main class="onboarding-main">
             <section class="card onboarding-card" aria-labelledby="titulo-onboarding">
-                <h1 id="titulo-onboarding" class="onboarding-title">Bem-vindo ao OrçaFácil</h1>
-                <p class="onboarding-subtitle">
-                    Escolha sua área de atuação para adaptarmos seu catálogo e documentos
-                </p>
+                <div id="onboarding-seletor">
+                    <h1 id="titulo-onboarding" class="onboarding-title">Bem-vindo ao OrçaFácil</h1>
+                    <p class="onboarding-subtitle">
+                        Escolha sua área de atuação para adaptarmos seu catálogo e documentos
+                    </p>
 
-                <div class="onboarding-options">
-                    <button type="button" class="card-option" data-ramo="assistencia">
-                        <span class="card-option-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="4" y="3" width="11" height="18" rx="2" ry="2"></rect>
-                                <line x1="9.5" y1="17.5" x2="9.51" y2="17.5"></line>
-                                <path d="M20.5 7.5a3 3 0 0 0-3.8 3.8l-2.7 2.7a1.2 1.2 0 1 0 1.7 1.7l2.7-2.7a3 3 0 0 0 3.8-3.8l-1.5 1.5-1.7-1.7 1.5-1.5z"></path>
-                            </svg>
-                        </span>
-                        <span class="card-option-content">
-                            <span class="card-option-title">Assistência Técnica</span>
-                            <span class="card-option-desc">Celulares, notebooks e eletrônicos</span>
-                        </span>
-                    </button>
+                    <div class="onboarding-options">
+                        <button type="button" class="card-option" data-ramo="assistencia">
+                            <span class="card-option-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="3" width="11" height="18" rx="2" ry="2"></rect>
+                                    <line x1="9.5" y1="17.5" x2="9.51" y2="17.5"></line>
+                                    <path d="M20.5 7.5a3 3 0 0 0-3.8 3.8l-2.7 2.7a1.2 1.2 0 1 0 1.7 1.7l2.7-2.7a3 3 0 0 0 3.8-3.8l-1.5 1.5-1.7-1.7 1.5-1.5z"></path>
+                                </svg>
+                            </span>
+                            <span class="card-option-content">
+                                <span class="card-option-header">
+                                    <span class="card-option-title">Assistência Técnica</span>
+                                    <span class="badge-ramo badge-disponivel">Disponível</span>
+                                </span>
+                                <span class="card-option-desc">Celulares, notebooks e eletrônicos</span>
+                            </span>
+                        </button>
 
-                    <button type="button" class="card-option" data-ramo="mecanica">
-                        <span class="card-option-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13"></path>
-                                <path d="M3 13h18v4a1 1 0 0 1-1 1h-1a1.5 1.5 0 0 1-3 0H8a1.5 1.5 0 0 1-3 0H4a1 1 0 0 1-1-1v-4z"></path>
-                                <circle cx="6.5" cy="15.5" r="0.8"></circle>
-                                <circle cx="17.5" cy="15.5" r="0.8"></circle>
-                            </svg>
-                        </span>
-                        <span class="card-option-content">
-                            <span class="card-option-title">Oficina Mecânica</span>
-                            <span class="card-option-desc">Manutenção automotiva e serviços veiculares</span>
-                        </span>
+                        <button type="button" class="card-option" data-ramo="mecanica">
+                            <span class="card-option-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13"></path>
+                                    <path d="M3 13h18v4a1 1 0 0 1-1 1h-1a1.5 1.5 0 0 1-3 0H8a1.5 1.5 0 0 1-3 0H4a1 1 0 0 1-1-1v-4z"></path>
+                                    <circle cx="6.5" cy="15.5" r="0.8"></circle>
+                                    <circle cx="17.5" cy="15.5" r="0.8"></circle>
+                                </svg>
+                            </span>
+                            <span class="card-option-content">
+                                <span class="card-option-header">
+                                    <span class="card-option-title">Oficina Mecânica</span>
+                                    <span class="badge-ramo badge-em-breve">Em breve</span>
+                                </span>
+                                <span class="card-option-desc">Manutenção automotiva e serviços veiculares</span>
+                            </span>
+                        </button>
+
+                        <button type="button" class="card-option" data-ramo="marcenaria">
+                            <span class="card-option-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"></path>
+                                    <path d="m14.5 12.5 2-2"></path>
+                                    <path d="m11.5 9.5 2-2"></path>
+                                    <path d="m8.5 6.5 2-2"></path>
+                                    <path d="m17.5 15.5 2-2"></path>
+                                </svg>
+                            </span>
+                            <span class="card-option-content">
+                                <span class="card-option-header">
+                                    <span class="card-option-title">Marcenaria</span>
+                                    <span class="badge-ramo badge-em-breve">Em breve</span>
+                                </span>
+                                <span class="card-option-desc">Móveis planejados, cortes e projetos sob medida</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="onboarding-em-desenvolvimento" class="onboarding-dev hidden" role="status" aria-live="polite">
+                    <div class="onboarding-dev-icon" aria-hidden="true">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                        </svg>
+                    </div>
+
+                    <h2 id="titulo-em-desenvolvimento" class="onboarding-dev-title">
+                        Adaptação em desenvolvimento
+                    </h2>
+
+                    <p class="onboarding-dev-text">
+                        Nesta versão de demonstração (MVP), o catálogo técnico e os termos jurídicos estão habilitados exclusivamente para o segmento de Assistência Técnica. Volte e selecione Assistência Técnica para testar o fluxo completo da plataforma.
+                    </p>
+
+                    <button type="button" id="btn-voltar-seletor" class="btn btn-primary btn-full">
+                        Voltar e selecionar Assistência Técnica
                     </button>
                 </div>
             </section>
