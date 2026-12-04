@@ -181,8 +181,112 @@
                 </article>
             </section>
 
-            <!-- ABA 2: Catálogo (preparada para as próximas branches) -->
-            <section id="tab-catalogo" class="hidden" role="tabpanel" aria-labelledby="btn-tab-catalogo"></section>
+            <!-- ABA 2: Catálogo -->
+            <section id="tab-catalogo" class="hidden" role="tabpanel" aria-labelledby="btn-tab-catalogo">
+                <!-- Card Superior: Novo Item no Catálogo -->
+                <article class="card">
+                    <h2 class="card-title">Novo Item no Catálogo</h2>
+
+                    <form id="form-novo-catalogo" novalidate>
+                        <div class="form-group">
+                            <label for="cat-nome" class="form-label">Nome da Peça ou Serviço</label>
+                            <input
+                                type="text"
+                                id="cat-nome"
+                                class="form-input"
+                                placeholder="Ex: Bateria Interna"
+                                required
+                            >
+                            <p id="erro-cat-nome" class="form-error" role="alert"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cat-modelo" class="form-label">Modelo / Descrição</label>
+                            <input
+                                type="text"
+                                id="cat-modelo"
+                                class="form-input"
+                                placeholder="Ex: Compatível com Lenovo IdeaPad 3 / S145"
+                            >
+                        </div>
+
+                        <div class="segmented-control" role="radiogroup" aria-label="Categoria do item">
+                            <button
+                                type="button"
+                                class="segmented-btn active"
+                                data-categoria="peca"
+                                role="radio"
+                                aria-checked="true"
+                            >
+                                Peça
+                            </button>
+                            <button
+                                type="button"
+                                class="segmented-btn"
+                                data-categoria="servico"
+                                role="radio"
+                                aria-checked="false"
+                            >
+                                Serviço
+                            </button>
+                        </div>
+
+                        <div id="cat-preco-estoque-grid" class="form-row-2 cat-preco-estoque-grid">
+                            <div id="grupo-cat-estoque" class="form-group">
+                                <label for="cat-estoque" class="form-label">Quantidade em Estoque</label>
+                                <input
+                                    type="number"
+                                    id="cat-estoque"
+                                    class="form-input valor-tabular"
+                                    min="1"
+                                    step="1"
+                                    value="1"
+                                    inputmode="numeric"
+                                    required
+                                >
+                                <p id="erro-cat-estoque" class="form-error" role="alert"></p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cat-preco" class="form-label">Preço Unitário (R$)</label>
+                                <input
+                                    type="number"
+                                    id="cat-preco"
+                                    class="form-input valor-tabular"
+                                    step="0.01"
+                                    min="0"
+                                    placeholder="0,00"
+                                    inputmode="decimal"
+                                    required
+                                >
+                                <p id="erro-cat-preco" class="form-error" role="alert"></p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            + Salvar no Catálogo
+                        </button>
+                    </form>
+                </article>
+
+                <!-- Lista Inferior: Itens Cadastrados -->
+                <div class="catalogo-lista-section">
+                    <h3 class="catalogo-section-heading">
+                        Itens Cadastrados (<span id="catalogo-contador">0</span>)
+                    </h3>
+
+                    <div id="lista-catalogo-itens" class="catalogo-itens-lista"></div>
+                </div>
+
+                <!-- Card de Atalho: Configurar Dados da Minha Empresa -->
+                <button type="button" id="btn-abrir-modal-empresa" class="card-config-empresa">
+                    <span class="config-empresa-title">Configurar Dados da Minha Empresa</span>
+                    <span class="config-empresa-subtitle">(Cabeçalho e Garantia do PDF)</span>
+                </button>
+                <div id="feedback-empresa-salva" class="catalogo-feedback hidden" role="status" aria-live="polite">
+                    Dados da empresa atualizados com sucesso!
+                </div>
+            </section>
 
             <!-- ABA 3: Histórico (preparada para as próximas branches) -->
             <section id="tab-historico" class="hidden" role="tabpanel" aria-labelledby="btn-tab-historico"></section>
@@ -279,6 +383,81 @@
                         </button>
                     </form>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Configurar Dados da Minha Empresa -->
+    <div id="modal-empresa" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-empresa">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="titulo-modal-empresa" class="modal-title">Configurar Dados da Minha Empresa</h2>
+                <button type="button" id="btn-fechar-modal-empresa" class="btn-fechar-modal" aria-label="Fechar modal">
+                    ✕
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form id="form-config-empresa" novalidate>
+                    <div class="form-group">
+                        <label for="emp-nome" class="form-label">Nome da Empresa / Assistência</label>
+                        <input
+                            type="text"
+                            id="emp-nome"
+                            class="form-input"
+                            placeholder="Ex: TechFix Assistência Técnica"
+                            required
+                        >
+                        <p id="erro-emp-nome" class="form-error" role="alert"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emp-whatsapp" class="form-label">WhatsApp Comercial</label>
+                        <input
+                            type="tel"
+                            id="emp-whatsapp"
+                            class="form-input"
+                            placeholder="(79) 99999-9999"
+                            inputmode="numeric"
+                            maxlength="15"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emp-documento" class="form-label">CPF ou CNPJ</label>
+                        <input
+                            type="text"
+                            id="emp-documento"
+                            class="form-input"
+                            placeholder="000.000.000-00 ou 00.000.000/0001-00"
+                            inputmode="numeric"
+                            maxlength="18"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emp-garantia" class="form-label">Termos de Garantia Padrão (sai no rodapé do PDF)</label>
+                        <textarea
+                            id="emp-garantia"
+                            class="form-textarea"
+                            rows="3"
+                            placeholder="Descreva os termos e prazos de garantia padrão..."
+                        ></textarea>
+                    </div>
+
+                    <div id="feedback-modal-empresa" class="catalogo-feedback hidden" role="status" aria-live="polite">
+                        Alterações salvas com sucesso!
+                    </div>
+
+                    <div class="modal-actions-row">
+                        <button type="button" id="btn-cancelar-empresa" class="btn btn-outline btn-full">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            Salvar Alterações
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
