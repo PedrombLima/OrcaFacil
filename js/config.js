@@ -16,10 +16,10 @@ const NICHOS_CONFIG = {
     placeholderEquipamento: 'Ex: iPhone 13 - Preto',
     garantiaPadrao: 'Garantia de 90 dias para peças substituídas e serviços executados, conforme Art. 26 do CDC. Não cobre mau uso, quedas ou contato com líquidos.',
     catalogoInicial: [
-      { id: 1, nome: 'Troca de Tela Frontal', tipo: 'Peça', preco: 380.00 },
-      { id: 2, nome: 'Mão de Obra Técnica', tipo: 'Serviço', preco: 120.00 },
-      { id: 3, nome: 'Troca de Bateria', tipo: 'Peça', preco: 150.00 },
-      { id: 4, nome: 'Reparo Conector de Carga', tipo: 'Serviço', preco: 110.00 }
+      { id: 1, nome: 'Tela Frontal OLED', modelo: 'iPhone 13 / 13 Pro - Preto', categoria: 'peca', estoque: 5, preco: 380.00 },
+      { id: 2, nome: 'Mão de Obra Técnica', modelo: 'Diagnóstico e instalação especializada', categoria: 'servico', estoque: null, preco: 120.00 },
+      { id: 3, nome: 'Bateria Interna Original', modelo: 'Samsung Galaxy S21 / S22 (4000mAh)', categoria: 'peca', estoque: 8, preco: 150.00 },
+      { id: 4, nome: 'Reparo Conector de Carga', modelo: 'Solda e substituição USB-C / Lightning', categoria: 'servico', estoque: null, preco: 110.00 }
     ]
   },
   mecanica: {

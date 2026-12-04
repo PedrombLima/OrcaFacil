@@ -68,12 +68,62 @@ function atualizarIconeTemaApp(isDark) {
   );
 }
 
-function obterClasseBadge(tipo) {
-  const normalizado = String(tipo || '')
+const ESTOQUE_PADRAO_LEGADO = 5;
+
+function obterCategoriaItem(item) {
+  if (item?.categoria === 'peca' || item?.categoria === 'servico') {
+    return item.categoria;
+  }
+  const normalizado = String(item?.tipo || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  return normalizado === 'servico' ? 'servico' : 'peca';
+}
+
+function obterRotuloCategoria(categoria) {
+  return categoria === 'servico' ? 'Serviço' : 'Peça';
+}
+
+function obterClasseBadge(tipoOuCategoria) {
+  const normalizado = String(tipoOuCategoria || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
   return normalizado === 'peca' ? 'badge-peca' : 'badge-servico';
+}
+
+function obterClasseEstoqueBadge(estoque) {
+  if (estoque <= 0) return 'esgotado';
+  if (estoque <= 2) return 'baixo';
+  return '';
+}
+
+function normalizarItemCatalogoOrcamento(item) {
+  const categoria = obterCategoriaItem(item);
+  let estoque = null;
+
+  if (categoria === 'peca') {
+    if (
+      item?.estoque !== undefined &&
+      item?.estoque !== null &&
+      Number.isFinite(Number(item.estoque))
+    ) {
+      estoque = Math.max(0, Math.floor(Number(item.estoque)));
+    } else {
+      estoque = ESTOQUE_PADRAO_LEGADO;
+    }
+  }
+
+  return {
+    id: item?.id ?? Date.now() + Math.floor(Math.random() * 1000),
+    nome: String(item?.nome || '').trim(),
+    modelo: String(item?.modelo || '').trim(),
+    categoria,
+    tipo: obterRotuloCategoria(categoria),
+    estoque,
+    preco: Number(item?.preco) || 0
+  };
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -183,7 +233,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function obterCatalogoAtual() {
     const catalogo = OrcaStorage.get(STORAGE_KEYS.CATALOGO, []);
-    return Array.isArray(catalogo) ? catalogo : [];
+    if (!Array.isArray(catalogo)) return [];
+    return catalogo.map(normalizarItemCatalogoOrcamento);
   }
 
   function limparErroItens() {
@@ -191,6 +242,20 @@ document.addEventListener('DOMContentLoaded', () => {
       erroItensEl.textContent = '';
       erroItensEl.classList.remove('visible');
     }
+  }
+
+  function exibirErroItens(mensagem) {
+    if (erroItensEl) {
+      erroItensEl.textContent = mensagem;
+      erroItensEl.classList.add('visible');
+    }
+  }
+
+  function obterEstoqueDisponivelNoCatalogo(catalogoId) {
+    if (catalogoId === undefined || catalogoId === null) return null;
+    const itemCat = obterCatalogoAtual().find((c) => String(c.id) === String(catalogoId));
+    if (!itemCat || itemCat.categoria !== 'peca') return null;
+    return Math.max(0, Number(itemCat.estoque) || 0);
   }
 
   function calcularValores() {
@@ -211,31 +276,63 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function adicionarItemAoOrcamento(item) {
+  function adicionarItemAoOrcamento(item, origemCatalogo = false) {
     limparErroItens();
 
-    const existente = itensOrcamento.find(
-      (atual) =>
-        atual.id !== undefined &&
-        item.id !== undefined &&
-        atual.id === item.id &&
-        atual.nome === item.nome &&
+    const categoria = obterCategoriaItem(item);
+    const tipoRotulo = obterRotuloCategoria(categoria);
+    const modelo = String(item.modelo || '').trim();
+    const catalogoId = origemCatalogo ? item.id : null;
+
+    const existente = itensOrcamento.find((atual) => {
+      if (origemCatalogo && atual.origemCatalogo) {
+        return String(atual.catalogoId) === String(catalogoId);
+      }
+      return (
+        !origemCatalogo &&
+        !atual.origemCatalogo &&
+        atual.nome === String(item.nome).trim() &&
+        atual.modelo === modelo &&
+        atual.categoria === categoria &&
         Number(atual.preco) === Number(item.preco)
-    );
+      );
+    });
+
+    if (origemCatalogo && categoria === 'peca') {
+      const estoqueDisponivel = obterEstoqueDisponivelNoCatalogo(catalogoId);
+      const qtdAtual = existente ? existente.qtd : 0;
+
+      if (estoqueDisponivel !== null && estoqueDisponivel <= 0) {
+        exibirErroItens(`"${item.nome}" está sem estoque disponível no catálogo.`);
+        return false;
+      }
+
+      if (estoqueDisponivel !== null && qtdAtual >= estoqueDisponivel) {
+        exibirErroItens(
+          `Limite de estoque atingido para "${item.nome}" (${estoqueDisponivel}x disponível).`
+        );
+        return false;
+      }
+    }
 
     if (existente) {
       existente.qtd += 1;
     } else {
       itensOrcamento.push({
         id: item.id ?? Date.now() + Math.floor(Math.random() * 1000),
+        catalogoId,
+        origemCatalogo,
         nome: String(item.nome).trim(),
-        tipo: item.tipo || 'Serviço',
+        modelo,
+        categoria,
+        tipo: tipoRotulo,
         preco: Number(item.preco) || 0,
         qtd: 1
       });
     }
 
     renderizarItensOrcamento();
+    return true;
   }
 
   function renderizarItensOrcamento() {
@@ -250,12 +347,24 @@ document.addEventListener('DOMContentLoaded', () => {
     listaItensEl.innerHTML = itensOrcamento
       .map((item, index) => {
         const subtotalItem = Number(item.preco) * Number(item.qtd);
-        const classeBadge = obterClasseBadge(item.tipo);
+        const classeBadge = obterClasseBadge(item.categoria || item.tipo);
+        const modeloHtml = item.modelo
+          ? `<span class="item-modelo-texto">${escapeHtml(item.modelo)}</span>`
+          : '';
+
+        const estoqueDisp =
+          item.origemCatalogo && item.categoria === 'peca'
+            ? obterEstoqueDisponivelNoCatalogo(item.catalogoId)
+            : null;
+        const noLimite = estoqueDisp !== null && item.qtd >= estoqueDisp;
 
         return `
           <div class="orc-item">
             <div class="orc-item-top">
-              <span class="orc-item-nome">${escapeHtml(item.nome)}</span>
+              <div class="orc-item-info">
+                <span class="orc-item-nome">${escapeHtml(item.nome)}</span>
+                ${modeloHtml}
+              </div>
               <button
                 type="button"
                 class="btn-remover-item"
@@ -279,10 +388,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="qtd-valor valor-tabular">${item.qtd}</span>
                 <button
                   type="button"
-                  class="qtd-btn"
+                  class="qtd-btn ${noLimite ? 'limite-atingido' : ''}"
                   data-action="inc"
                   data-index="${index}"
                   aria-label="Aumentar quantidade"
+                  title="${noLimite ? 'Limite de estoque atingido' : 'Aumentar quantidade'}"
                 >+</button>
               </div>
               <span class="orc-item-subtotal valor-tabular">${formatarMoeda(subtotalItem)}</span>
@@ -301,6 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnRemover) {
       const idx = Number(btnRemover.dataset.removeIndex);
       if (!Number.isNaN(idx)) {
+        limparErroItens();
         itensOrcamento.splice(idx, 1);
         renderizarItensOrcamento();
       }
@@ -314,7 +425,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const item = itensOrcamento[idx];
       if (!item) return;
 
+      limparErroItens();
+
       if (acao === 'inc') {
+        if (item.origemCatalogo && item.categoria === 'peca') {
+          const estoqueDisponivel = obterEstoqueDisponivelNoCatalogo(item.catalogoId);
+          if (estoqueDisponivel !== null && item.qtd >= estoqueDisponivel) {
+            exibirErroItens(
+              `Limite de estoque atingido para "${item.nome}" (${estoqueDisponivel}x disponível).`
+            );
+            return;
+          }
+        }
         item.qtd += 1;
       } else if (acao === 'dec') {
         if (item.qtd > 1) {
@@ -343,8 +465,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const resultados = obterCatalogoAtual().filter((item) => {
       const nome = String(item.nome || '').toLowerCase();
+      const modelo = String(item.modelo || '').toLowerCase();
       const tipo = String(item.tipo || '').toLowerCase();
-      return nome.includes(consulta) || tipo.includes(consulta);
+      return nome.includes(consulta) || modelo.includes(consulta) || tipo.includes(consulta);
     });
 
     if (resultados.length === 0) {
@@ -355,12 +478,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     dropdownCatalogo.innerHTML = resultados
       .map((item) => {
-        const classeBadge = obterClasseBadge(item.tipo);
+        const ehPeca = item.categoria === 'peca';
+        const classeBadge = obterClasseBadge(item.categoria);
+        const esgotado = ehPeca && item.estoque <= 0;
+        const modeloHtml = item.modelo
+          ? `<span class="item-modelo-texto">${escapeHtml(item.modelo)}</span>`
+          : '';
+        const estoqueHtml = ehPeca
+          ? `<span class="badge-estoque ${obterClasseEstoqueBadge(item.estoque)}">${
+              item.estoque > 0 ? `${item.estoque}x` : 'Sem estoque'
+            }</span>`
+          : '';
+
         return `
-          <button type="button" class="dropdown-item" data-catalog-id="${escapeHtml(item.id)}" role="option">
+          <button
+            type="button"
+            class="dropdown-item ${esgotado ? 'esgotado' : ''}"
+            data-catalog-id="${escapeHtml(item.id)}"
+            role="option"
+            ${esgotado ? 'disabled' : ''}
+          >
             <span class="dropdown-item-info">
               <span class="dropdown-item-nome">${escapeHtml(item.nome)}</span>
-              <span class="badge-tipo ${classeBadge}">${escapeHtml(item.tipo)}</span>
+              ${modeloHtml}
+              <span class="dropdown-item-meta">
+                <span class="badge-tipo ${classeBadge}">${escapeHtml(item.tipo)}</span>
+                ${estoqueHtml}
+              </span>
             </span>
             <span class="dropdown-item-preco valor-tabular">${formatarMoeda(item.preco)}</span>
           </button>
@@ -383,12 +527,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   dropdownCatalogo?.addEventListener('click', (event) => {
     const btnItem = event.target.closest('[data-catalog-id]');
-    if (!btnItem) return;
+    if (!btnItem || btnItem.disabled) return;
 
     const idSelecionado = btnItem.dataset.catalogId;
     const item = obterCatalogoAtual().find((c) => String(c.id) === String(idSelecionado));
     if (item) {
-      adicionarItemAoOrcamento(item);
+      adicionarItemAoOrcamento(item, true);
     }
 
     if (inputBuscaCatalogo) inputBuscaCatalogo.value = '';
@@ -408,8 +552,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const itens = obterCatalogoAtual().filter((item) => {
       if (!consulta) return true;
       const nome = String(item.nome || '').toLowerCase();
+      const modelo = String(item.modelo || '').toLowerCase();
       const tipo = String(item.tipo || '').toLowerCase();
-      return nome.includes(consulta) || tipo.includes(consulta);
+      return nome.includes(consulta) || modelo.includes(consulta) || tipo.includes(consulta);
     });
 
     if (itens.length === 0) {
@@ -420,13 +565,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     modalListaCatalogo.innerHTML = itens
       .map((item) => {
-        const classeBadge = obterClasseBadge(item.tipo);
+        const ehPeca = item.categoria === 'peca';
+        const classeBadge = obterClasseBadge(item.categoria);
+        const itemNoOrcamento = itensOrcamento.find(
+          (o) => o.origemCatalogo && String(o.catalogoId) === String(item.id)
+        );
+        const qtdJaAdicionada = itemNoOrcamento ? itemNoOrcamento.qtd : 0;
+        const esgotado = ehPeca && item.estoque <= 0;
+        const noLimite = ehPeca && !esgotado && qtdJaAdicionada >= item.estoque;
+        const modeloHtml = item.modelo
+          ? `<span class="item-modelo-texto">${escapeHtml(item.modelo)}</span>`
+          : '';
+        const estoqueHtml = ehPeca
+          ? `<span class="badge-estoque ${obterClasseEstoqueBadge(item.estoque)}">${
+              item.estoque > 0 ? `${item.estoque}x` : 'Sem estoque'
+            }</span>`
+          : '';
+
+        let textoBotao = '+ Incluir';
+        if (esgotado) textoBotao = 'Esgotado';
+        else if (noLimite) textoBotao = 'Limite';
+
         return `
           <div class="modal-catalog-row">
             <div class="modal-catalog-info">
               <span class="modal-catalog-nome">${escapeHtml(item.nome)}</span>
+              ${modeloHtml}
               <div class="modal-catalog-meta">
                 <span class="badge-tipo ${classeBadge}">${escapeHtml(item.tipo)}</span>
+                ${estoqueHtml}
                 <span class="modal-catalog-preco valor-tabular">${formatarMoeda(item.preco)}</span>
               </div>
             </div>
@@ -434,8 +601,9 @@ document.addEventListener('DOMContentLoaded', () => {
               type="button"
               class="btn-incluir-item"
               data-modal-incluir="${escapeHtml(item.id)}"
+              ${esgotado || noLimite ? 'disabled' : ''}
             >
-              + Incluir
+              ${textoBotao}
             </button>
           </div>
         `;
@@ -486,20 +654,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
   modalListaCatalogo?.addEventListener('click', (event) => {
     const btnIncluir = event.target.closest('[data-modal-incluir]');
-    if (!btnIncluir) return;
+    if (!btnIncluir || btnIncluir.disabled) return;
 
     const idSelecionado = btnIncluir.dataset.modalIncluir;
     const item = obterCatalogoAtual().find((c) => String(c.id) === String(idSelecionado));
     if (!item) return;
 
-    adicionarItemAoOrcamento(item);
+    const incluido = adicionarItemAoOrcamento(item, true);
+    if (!incluido) {
+      renderizarListaModalCatalogo(modalBuscaCatalogo?.value || '');
+      return;
+    }
 
     btnIncluir.textContent = 'Adicionado ✓';
     btnIncluir.classList.add('adicionado');
     setTimeout(() => {
-      btnIncluir.textContent = '+ Incluir';
-      btnIncluir.classList.remove('adicionado');
-    }, 900);
+      renderizarListaModalCatalogo(modalBuscaCatalogo?.value || '');
+    }, 600);
+  });
+
+  // Sincronia automática quando o catálogo muda na aba Catálogo
+  window.addEventListener('catalogoAtualizado', () => {
+    if (modalItens && !modalItens.classList.contains('hidden')) {
+      renderizarListaModalCatalogo(modalBuscaCatalogo?.value || '');
+    }
+    if (inputBuscaCatalogo && inputBuscaCatalogo.value.trim()) {
+      renderizarDropdownCatalogo(inputBuscaCatalogo.value);
+    }
+    renderizarItensOrcamento();
   });
 
   // Formulário rápido de item avulso dentro do modal
@@ -559,14 +741,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (itensOrcamento.length === 0) {
-      if (erroItensEl) {
-        erroItensEl.textContent = 'Adicione pelo menos 1 item ao orçamento.';
-        erroItensEl.classList.add('visible');
-      }
+      exibirErroItens('Adicione pelo menos 1 item ao orçamento.');
       if (valido) {
         erroItensEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       valido = false;
+    }
+
+    // Validação final de estoque disponível para peças do catálogo
+    if (valido) {
+      for (const item of itensOrcamento) {
+        if (item.origemCatalogo && item.categoria === 'peca') {
+          const estoqueDisp = obterEstoqueDisponivelNoCatalogo(item.catalogoId);
+          if (estoqueDisp !== null && item.qtd > estoqueDisp) {
+            exibirErroItens(
+              `Estoque insuficiente para "${item.nome}" (disponível: ${estoqueDisp}x).`
+            );
+            erroItensEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            valido = false;
+            break;
+          }
+        }
+      }
     }
 
     if (!valido) return null;
@@ -589,6 +785,8 @@ document.addEventListener('DOMContentLoaded', () => {
       itens: itensOrcamento.map((item) => ({
         id: item.id,
         nome: item.nome,
+        modelo: item.modelo || '',
+        categoria: item.categoria || obterCategoriaItem(item),
         tipo: item.tipo,
         preco: Number(item.preco),
         qtd: Number(item.qtd)
@@ -597,6 +795,25 @@ document.addEventListener('DOMContentLoaded', () => {
       total,
       status: 'Pendente'
     };
+
+    // Abate automático do estoque para peças originadas do catálogo
+    const catalogoAtual = obterCatalogoAtual();
+    let estoqueAlterado = false;
+
+    itensOrcamento.forEach((itemOrc) => {
+      if (itemOrc.origemCatalogo && itemOrc.categoria === 'peca') {
+        const itemCat = catalogoAtual.find((c) => String(c.id) === String(itemOrc.catalogoId));
+        if (itemCat && itemCat.categoria === 'peca') {
+          itemCat.estoque = Math.max(0, (Number(itemCat.estoque) || 0) - Number(itemOrc.qtd || 1));
+          estoqueAlterado = true;
+        }
+      }
+    });
+
+    if (estoqueAlterado) {
+      OrcaStorage.set(STORAGE_KEYS.CATALOGO, catalogoAtual);
+      window.dispatchEvent(new Event('catalogoAtualizado'));
+    }
 
     orcamentosExistentes.push(novoOrcamento);
     OrcaStorage.set(STORAGE_KEYS.ORCAMENTOS, orcamentosExistentes);

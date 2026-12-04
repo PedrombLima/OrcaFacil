@@ -583,8 +583,270 @@ body.dark-mode .badge-servico {
     margin-bottom: 10px;
 }
 
+/* ==========================================================================
+   Aba Catálogo (#tab-catalogo) e Modal de Empresa (#modal-empresa)
+   ========================================================================== */
+
+/* Seletor Segmentado 2 colunas (Peça | Serviço) */
+.segmented-control {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-input);
+    padding: 3px;
+    margin-bottom: 14px;
+}
+
+.segmented-btn {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--texto-secundario);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segmented-btn:hover {
+    color: var(--texto-principal);
+}
+
+.segmented-btn.active {
+    background-color: var(--cor-marca-suave);
+    color: var(--cor-marca);
+    font-weight: 600;
+}
+
+/* Lista de Itens Cadastrados */
+.catalogo-lista-section {
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+.catalogo-section-heading {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    margin-bottom: 12px;
+}
+
+.catalogo-itens-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-catalogo-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+}
+
+.card-catalogo-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.card-catalogo-header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.card-catalogo-nome {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    line-height: 1.35;
+}
+
+.card-catalogo-modelo,
+.item-modelo-texto {
+    font-size: 0.8125rem;
+    color: var(--texto-secundario);
+    line-height: 1.35;
+}
+
+.cat-preco-estoque-grid.single-col {
+    grid-template-columns: 1fr;
+}
+
+.card-catalogo-badges,
+.dropdown-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* Badge de quantidade em estoque (ex: 5x) */
+.badge-estoque {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    line-height: 1.3;
+    background-color: var(--badge-aprovado-bg);
+    color: var(--badge-aprovado-txt);
+    font-variant-numeric: tabular-nums;
+}
+
+.badge-estoque.baixo {
+    background-color: var(--badge-pendente-bg);
+    color: var(--badge-pendente-txt);
+}
+
+.badge-estoque.esgotado {
+    background-color: var(--badge-recusado-bg);
+    color: var(--badge-recusado-txt);
+}
+
+.orc-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.qtd-btn.limite-atingido {
+    opacity: 0.4;
+}
+
+.dropdown-item.esgotado {
+    opacity: 0.6;
+}
+
+.btn-incluir-item:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background-color: var(--badge-recusado-bg);
+    color: var(--badge-recusado-txt);
+}
+
+.btn-excluir-catalogo {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    border-radius: 6px;
+    color: var(--badge-recusado-txt);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn-excluir-catalogo:hover {
+    opacity: 0.78;
+}
+
+.btn-excluir-catalogo:active {
+    transform: scale(0.92);
+}
+
+.card-catalogo-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.card-catalogo-preco {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    white-space: nowrap;
+}
+
+.catalogo-vazio {
+    background-color: var(--bg-card);
+    border: 1px dashed var(--borda);
+    border-radius: var(--radius-card);
+    padding: 20px 16px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--texto-secundario);
+}
+
+/* Card de Atalho: Configurar Dados da Minha Empresa */
+.card-config-empresa {
+    width: 100%;
+    text-align: left;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card-config-empresa:hover {
+    border-color: var(--cor-marca);
+}
+
+.card-config-empresa:active {
+    transform: scale(0.99);
+}
+
+.card-config-empresa:focus-visible {
+    outline: 2px solid var(--cor-marca);
+    outline-offset: 2px;
+}
+
+.config-empresa-title {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    line-height: 1.4;
+}
+
+.config-empresa-subtitle {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--texto-secundario);
+    margin-top: 2px;
+}
+
+/* Feedback visual de salvamento */
+.catalogo-feedback {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background-color: var(--badge-aprovado-bg);
+    color: var(--badge-aprovado-txt);
+    border: 1px solid var(--badge-aprovado-txt);
+    border-radius: var(--radius-input);
+    padding: 10px 12px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Botões do rodapé do Modal de Empresa */
+.modal-actions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+}
+
 @media (max-width: 360px) {
-    .form-row-2 {
+    .form-row-2,
+    .modal-actions-row {
         grid-template-columns: 1fr;
     }
 
