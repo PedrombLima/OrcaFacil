@@ -1,0 +1,48 @@
+:root {
+    /* Tema Claro (Padrão) */
+    --bg-tela: #FAFAF9;
+    --bg-card: #FFFFFF;
+    --bg-input: #FFFFFF;
+    --borda: #E7E5E4;
+    --texto-principal: #1C1917;
+    --texto-secundario: #57534E;
+    --cor-marca: #EA580C;
+    --cor-marca-hover: #C2410C;
+    --cor-marca-suave: #FFF7ED;
+
+    /* Cores Semânticas */
+    --whatsapp: #16A34A;
+    --whatsapp-hover: #15803D;
+    --badge-aprovado-bg: #DCFCE7;
+    --badge-aprovado-txt: #16A34A;
+    --badge-pendente-bg: #FEF3C7;
+    --badge-pendente-txt: #D97706;
+    --badge-recusado-bg: #FEE2E2;
+    --badge-recusado-txt: #DC2626;
+
+    /* Tipografia e Raios */
+    --font-principal: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --radius-card: 12px;
+    --radius-input: 8px;
+}
+
+body.dark-mode {
+    /* Tema Escuro */
+    --bg-tela: #1C1917;
+    --bg-card: #292524;
+    --bg-input: #1C1917;
+    --borda: #44403C;
+    --texto-principal: #F5F5F4;
+    --texto-secundario: #A8A29E;
+    --cor-marca: #F97316;
+    --cor-marca-hover: #EA580C;
+    --cor-marca-suave: #431407;
+
+    /* Badges adaptadas ao escuro */
+    --badge-aprovado-bg: #052E16;
+    --badge-aprovado-txt: #4ADE80;
+    --badge-pendente-bg: #451A03;
+    --badge-pendente-txt: #FBBF24;
+    --badge-recusado-bg: #450A0A;
+    --badge-recusado-txt: #F87171;
+}

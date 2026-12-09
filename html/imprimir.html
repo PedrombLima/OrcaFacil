@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orçamento — OrçaFácil</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/prints.css">
+</head>
+<body class="print-page">
+    <div class="print-wrapper">
+        <!-- Barra de Ações Superior (oculta na impressão) -->
+        <header class="print-actions no-print">
+            <a href="app.html" class="btn btn-outline btn-voltar-print">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Voltar para o painel</span>
+            </a>
+            <button type="button" id="btn-imprimir" class="btn btn-primary">
+                <i data-lucide="printer" aria-hidden="true"></i>
+                <span>Imprimir / Salvar PDF</span>
+            </button>
+        </header>
+
+        <!-- Folha A4 -->
+        <div class="a4-viewport">
+            <article class="a4-sheet" aria-label="Documento de Orçamento em A4">
+                <!-- Cabeçalho do Documento -->
+                <header class="doc-header">
+                    <div class="doc-company">
+                        <h1 id="doc-empresa-nome" class="doc-company-name">OrçaFácil</h1>
+                        <p class="doc-meta">CPF/CNPJ: <span id="doc-empresa-documento">Não informado</span></p>
+                        <p class="doc-meta">Telefone: <span id="doc-empresa-telefone">Não informado</span></p>
+                    </div>
+
+                    <div class="doc-info">
+                        <p class="doc-number">ORÇAMENTO #<span id="doc-numero">001</span></p>
+                        <p class="doc-meta">Emissão: <span id="doc-emissao">--/--/----</span></p>
+                        <p class="doc-meta">Validade: <span id="doc-validade">7 dias · até --/--/----</span></p>
+                    </div>
+                </header>
+
+                <div class="doc-divider" aria-hidden="true"></div>
+
+                <!-- Dados do Cliente e Equipamento -->
+                <section class="doc-section">
+                    <h2 class="doc-section-title">Dados do Cliente e Equipamento</h2>
+
+                    <div class="doc-client-grid">
+                        <div class="doc-field">
+                            <span class="doc-field-label">Nome do Cliente</span>
+                            <p id="doc-cliente-nome" class="doc-field-value">Não informado</p>
+                        </div>
+
+                        <div class="doc-field">
+                            <span class="doc-field-label">WhatsApp</span>
+                            <p id="doc-cliente-whatsapp" class="doc-field-value">Não informado</p>
+                        </div>
+                    </div>
+
+                    <div class="doc-field doc-equipment-row">
+                        <span id="doc-label-equipamento" class="doc-field-label">Aparelho / Modelo</span>
+                        <p id="doc-equipamento" class="doc-field-value">Não informado</p>
+                    </div>
+
+                    <div class="doc-diagnosis-box">
+                        <span class="doc-field-label">Diagnóstico / Defeito Relatado</span>
+                        <p id="doc-defeito" class="doc-diagnosis-text">Não informado</p>
+                    </div>
+                </section>
+
+                <!-- Itens do Orçamento -->
+                <section class="doc-section">
+                    <h2 class="doc-section-title">Itens do Orçamento</h2>
+
+                    <table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th class="col-desc">Descrição do Item</th>
+                                <th class="col-tipo">Tipo</th>
+                                <th class="col-qtd">Qtd</th>
+                                <th class="col-unit">Valor Unit.</th>
+                                <th class="col-sub">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doc-itens-body"></tbody>
+                    </table>
+
+                    <div class="doc-totals-wrapper">
+                        <div class="doc-totals">
+                            <div class="doc-total-row">
+                                <span>Subtotal</span>
+                                <span id="doc-subtotal" class="valor-tabular">R$ 0,00</span>
+                            </div>
+                            <div class="doc-total-row">
+                                <span>Desconto</span>
+                                <span id="doc-desconto" class="valor-tabular">R$ 0,00</span>
+                            </div>
+                            <div class="doc-totals-divider" aria-hidden="true"></div>
+                            <div class="doc-total-final">
+                                <span class="doc-total-final-label">VALOR TOTAL:</span>
+                                <strong id="doc-total" class="doc-total-final-value valor-tabular">R$ 0,00</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Rodapé: Termos de Garantia e Assinaturas -->
+                <footer class="doc-footer">
+                    <div class="doc-warranty">
+                        <h3 class="doc-warranty-title">Termos de Garantia</h3>
+                        <p id="doc-garantia" class="doc-warranty-text"></p>
+                    </div>
+
+                    <div class="doc-signatures">
+                        <div class="doc-signature-box">
+                            <div class="doc-signature-line"></div>
+                            <span class="doc-signature-label">Responsável Técnico</span>
+                        </div>
+
+                        <div class="doc-signature-box">
+                            <div class="doc-signature-line"></div>
+                            <span class="doc-signature-label">De acordo do Cliente</span>
+                        </div>
+                    </div>
+                </footer>
+            </article>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/print.js"></script>
+</body>
+</html>

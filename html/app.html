@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrçaFácil — Novo Orçamento</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+    <div class="app-container app-shell">
+        <div class="app-sticky-top">
+            <header class="top-header app-top-header">
+                <a href="app.html" class="logo">Orça<span>Fácil</span></a>
+
+                <button
+                    type="button"
+                    id="btn-tema"
+                    class="btn-tema-app"
+                    aria-label="Alternar tema claro e escuro"
+                    title="Alternar tema"
+                >
+                    <i data-lucide="moon" aria-hidden="true"></i>
+                </button>
+            </header>
+
+            <nav class="tabs-nav" role="tablist" aria-label="Navegação principal">
+                <button
+                    type="button"
+                    class="tab-btn active"
+                    role="tab"
+                    id="btn-tab-novo-orcamento"
+                    data-tab="novo-orcamento"
+                    aria-selected="true"
+                    aria-controls="tab-novo-orcamento"
+                >
+                    Novo Orçamento
+                </button>
+                <button
+                    type="button"
+                    class="tab-btn"
+                    role="tab"
+                    id="btn-tab-catalogo"
+                    data-tab="catalogo"
+                    aria-selected="false"
+                    aria-controls="tab-catalogo"
+                >
+                    Catálogo
+                </button>
+                <button
+                    type="button"
+                    class="tab-btn"
+                    role="tab"
+                    id="btn-tab-historico"
+                    data-tab="historico"
+                    aria-selected="false"
+                    aria-controls="tab-historico"
+                >
+                    Histórico
+                </button>
+            </nav>
+        </div>
+
+        <main class="app-main">
+            <!-- ABA 1: Novo Orçamento -->
+            <section id="tab-novo-orcamento" role="tabpanel" aria-labelledby="btn-tab-novo-orcamento">
+                <!-- Card 1: Dados do Atendimento -->
+                <article class="card">
+                    <h2 class="card-title">Dados do Atendimento</h2>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="cliente-nome" class="form-label">Nome do Cliente</label>
+                            <input
+                                type="text"
+                                id="cliente-nome"
+                                class="form-input"
+                                placeholder="Ex: Carlos Pereira"
+                                autocomplete="name"
+                                required
+                            >
+                            <p id="erro-cliente-nome" class="form-error" role="alert"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cliente-whatsapp" class="form-label">WhatsApp do Cliente</label>
+                            <input
+                                type="tel"
+                                id="cliente-whatsapp"
+                                class="form-input"
+                                placeholder="Ex: (79) 99999-9999"
+                                inputmode="numeric"
+                                maxlength="15"
+                                autocomplete="tel"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orc-equipamento" id="label-equipamento" class="form-label">Aparelho / Modelo</label>
+                        <input
+                            type="text"
+                            id="orc-equipamento"
+                            class="form-input"
+                            placeholder="Ex: iPhone 13 - Preto"
+                        >
+                    </div>
+
+                    <div class="form-group form-group-last">
+                        <label for="orc-defeito" class="form-label">Defeito Relatado</label>
+                        <input
+                            type="text"
+                            id="orc-defeito"
+                            class="form-input"
+                            placeholder="Ex: Tela trincada e sem touch"
+                        >
+                    </div>
+                </article>
+
+                <!-- Card 2: Itens do Orçamento -->
+                <article class="card">
+                    <h2 class="card-title">Itens do Orçamento</h2>
+
+                    <div class="search-catalog-wrapper">
+                        <div class="search-input-box">
+                            <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+                            <input
+                                type="text"
+                                id="busca-catalogo"
+                                class="form-input search-input"
+                                placeholder="Buscar peça ou serviço no catálogo..."
+                                autocomplete="off"
+                            >
+                        </div>
+                        <div id="dropdown-catalogo" class="catalog-dropdown hidden" role="listbox" aria-label="Resultados do catálogo"></div>
+                    </div>
+
+                    <button type="button" id="btn-abrir-modal-itens" class="btn-dashed-add">
+                        <i data-lucide="plus" aria-hidden="true"></i>
+                        <span>Adicionar Item Avulso</span>
+                    </button>
+
+                    <div id="lista-itens-orcamento" class="itens-lista">
+                        <p class="itens-vazio">Nenhum item adicionado ainda</p>
+                    </div>
+                    <p id="erro-itens" class="form-error" role="alert"></p>
+
+                    <div class="form-row-2 orc-extras-row">
+                        <div class="form-group form-group-last">
+                            <label for="orc-desconto" class="form-label">Desconto (R$)</label>
+                            <input
+                                type="number"
+                                id="orc-desconto"
+                                class="form-input valor-tabular"
+                                placeholder="0,00"
+                                min="0"
+                                step="0.01"
+                                inputmode="decimal"
+                            >
+                        </div>
+
+                        <div class="form-group form-group-last">
+                            <label for="orc-validade" class="form-label">Validade (dias)</label>
+                            <input
+                                type="number"
+                                id="orc-validade"
+                                class="form-input valor-tabular"
+                                value="7"
+                                placeholder="7"
+                                min="1"
+                                step="1"
+                                inputmode="numeric"
+                            >
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- ABA 2: Catálogo -->
+            <section id="tab-catalogo" class="hidden" role="tabpanel" aria-labelledby="btn-tab-catalogo">
+                <!-- Card Superior: Novo Item no Catálogo -->
+                <article class="card">
+                    <h2 class="card-title">Novo Item no Catálogo</h2>
+
+                    <form id="form-novo-catalogo" novalidate>
+                        <div class="form-group">
+                            <label for="cat-nome" class="form-label">Nome da Peça ou Serviço</label>
+                            <input
+                                type="text"
+                                id="cat-nome"
+                                class="form-input"
+                                placeholder="Ex: Bateria Interna"
+                                required
+                            >
+                            <p id="erro-cat-nome" class="form-error" role="alert"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cat-modelo" class="form-label">Modelo / Descrição</label>
+                            <input
+                                type="text"
+                                id="cat-modelo"
+                                class="form-input"
+                                placeholder="Ex: Compatível com Lenovo IdeaPad 3 / S145"
+                            >
+                        </div>
+
+                        <div class="segmented-control" role="radiogroup" aria-label="Categoria do item">
+                            <button
+                                type="button"
+                                class="segmented-btn active"
+                                data-categoria="peca"
+                                role="radio"
+                                aria-checked="true"
+                            >
+                                Peça
+                            </button>
+                            <button
+                                type="button"
+                                class="segmented-btn"
+                                data-categoria="servico"
+                                role="radio"
+                                aria-checked="false"
+                            >
+                                Serviço
+                            </button>
+                        </div>
+
+                        <div id="cat-preco-estoque-grid" class="form-row-2 cat-preco-estoque-grid">
+                            <div id="grupo-cat-estoque" class="form-group">
+                                <label for="cat-estoque" class="form-label">Quantidade em Estoque</label>
+                                <input
+                                    type="number"
+                                    id="cat-estoque"
+                                    class="form-input valor-tabular"
+                                    min="1"
+                                    step="1"
+                                    value="1"
+                                    inputmode="numeric"
+                                    required
+                                >
+                                <p id="erro-cat-estoque" class="form-error" role="alert"></p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cat-preco" class="form-label">Preço Unitário (R$)</label>
+                                <input
+                                    type="number"
+                                    id="cat-preco"
+                                    class="form-input valor-tabular"
+                                    step="0.01"
+                                    min="0"
+                                    placeholder="0,00"
+                                    inputmode="decimal"
+                                    required
+                                >
+                                <p id="erro-cat-preco" class="form-error" role="alert"></p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            + Salvar no Catálogo
+                        </button>
+                    </form>
+                </article>
+
+                <!-- Lista Inferior: Itens Cadastrados -->
+                <div class="catalogo-lista-section">
+                    <h3 class="catalogo-section-heading">
+                        Itens Cadastrados (<span id="catalogo-contador">0</span>)
+                    </h3>
+
+                    <div id="lista-catalogo-itens" class="catalogo-itens-lista"></div>
+                </div>
+
+                <!-- Card de Atalho: Configurar Dados da Minha Empresa -->
+                <button type="button" id="btn-abrir-modal-empresa" class="card-config-empresa">
+                    <span class="config-empresa-icon" aria-hidden="true">
+                        <i data-lucide="building-2"></i>
+                    </span>
+                    <span class="config-empresa-texto">
+                        <span class="config-empresa-title">Configurar Dados da Minha Empresa</span>
+                        <span class="config-empresa-subtitle">(Cabeçalho e Garantia do PDF)</span>
+                    </span>
+                </button>
+                <div id="feedback-empresa-salva" class="catalogo-feedback hidden" role="status" aria-live="polite">
+                    Dados da empresa atualizados com sucesso!
+                </div>
+            </section>
+
+            <!-- ABA 3: Histórico -->
+            <section id="tab-historico" class="hidden" role="tabpanel" aria-labelledby="btn-tab-historico">
+                <!-- Cards de Resumo Financeiro -->
+                <div class="historico-resumo-grid">
+                    <article class="card resumo-card">
+                        <span class="resumo-label">Total Orçado</span>
+                        <strong id="hist-total-orcado" class="resumo-valor valor-tabular">R$ 0,00</strong>
+                    </article>
+
+                    <article class="card resumo-card">
+                        <span class="resumo-label">Total Aprovado</span>
+                        <strong id="hist-total-aprovado" class="resumo-valor resumo-valor--aprovado valor-tabular">R$ 0,00</strong>
+                    </article>
+                </div>
+
+                <!-- Lista de Orçamentos Emitidos -->
+                <div id="lista-historico" class="historico-lista"></div>
+            </section>
+        </main>
+
+        <!-- Barra Inferior Fixa de Ação -->
+        <footer id="barra-total-orcamento" class="bottom-bar">
+            <div class="bottom-bar-total">
+                <span class="total-label">Total Geral:</span>
+                <strong id="total-geral" class="total-valor valor-tabular">R$ 0,00</strong>
+            </div>
+
+            <div class="bottom-bar-actions">
+                <button type="button" id="btn-gerar-pdf" class="btn btn-primary btn-full">
+                    <i data-lucide="file-text" aria-hidden="true"></i>
+                    <span>Gerar PDF</span>
+                </button>
+                <button type="button" id="btn-enviar-whatsapp" class="btn btn-whatsapp-acao btn-full">
+                    <i data-lucide="message-circle" aria-hidden="true"></i>
+                    <span>Enviar WhatsApp</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal de Seleção de Peças/Serviços e Item Avulso -->
+    <div id="modal-itens" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-itens">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="titulo-modal-itens" class="modal-title">Selecionar Peça / Serviço</h2>
+                <button type="button" id="btn-fechar-modal" class="btn-fechar-modal" aria-label="Fechar modal">
+                    <i data-lucide="x" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="search-input-box modal-search-box">
+                    <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+                    <input
+                        type="text"
+                        id="modal-busca-catalogo"
+                        class="form-input search-input"
+                        placeholder="Filtrar peça ou serviço..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div id="modal-lista-catalogo" class="modal-catalog-list"></div>
+
+                <div class="modal-avulso-section">
+                    <h3 class="modal-section-title">Ou criar item avulso rápido</h3>
+
+                    <form id="form-item-avulso" novalidate>
+                        <div class="form-group">
+                            <label for="avulso-nome" class="form-label">Nome do item</label>
+                            <input
+                                type="text"
+                                id="avulso-nome"
+                                class="form-input"
+                                placeholder="Ex: Película de Vidro 3D"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="avulso-tipo" class="form-label">Tipo</label>
+                                <select id="avulso-tipo" class="form-select">
+                                    <option value="Peça">Peça</option>
+                                    <option value="Serviço">Serviço</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="avulso-preco" class="form-label">Valor (R$)</label>
+                                <input
+                                    type="number"
+                                    id="avulso-preco"
+                                    class="form-input valor-tabular"
+                                    placeholder="0,00"
+                                    min="0"
+                                    step="0.01"
+                                    inputmode="decimal"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <p id="erro-item-avulso" class="form-error modal-error" role="alert"></p>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            Adicionar ao Orçamento
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Configurar Dados da Minha Empresa -->
+    <div id="modal-empresa" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-empresa">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="titulo-modal-empresa" class="modal-title">Configurar Dados da Minha Empresa</h2>
+                <button type="button" id="btn-fechar-modal-empresa" class="btn-fechar-modal" aria-label="Fechar modal">
+                    <i data-lucide="x" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form id="form-config-empresa" novalidate>
+                    <div class="form-group">
+                        <label for="emp-nome" class="form-label">Nome da Empresa / Assistência</label>
+                        <input
+                            type="text"
+                            id="emp-nome"
+                            class="form-input"
+                            placeholder="Ex: TechFix Assistência Técnica"
+                            required
+                        >
+                        <p id="erro-emp-nome" class="form-error" role="alert"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emp-whatsapp" class="form-label">WhatsApp Comercial</label>
+                        <input
+                            type="tel"
+                            id="emp-whatsapp"
+                            class="form-input"
+                            placeholder="(79) 99999-9999"
+                            inputmode="numeric"
+                            maxlength="15"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emp-documento" class="form-label">CPF ou CNPJ</label>
+                        <input
+                            type="text"
+                            id="emp-documento"
+                            class="form-input"
+                            placeholder="000.000.000-00 ou 00.000.000/0001-00"
+                            inputmode="numeric"
+                            maxlength="18"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emp-garantia" class="form-label">Termos de Garantia Padrão (sai no rodapé do PDF)</label>
+                        <textarea
+                            id="emp-garantia"
+                            class="form-textarea"
+                            rows="3"
+                            placeholder="Descreva os termos e prazos de garantia padrão..."
+                        ></textarea>
+                    </div>
+
+                    <div id="feedback-modal-empresa" class="catalogo-feedback hidden" role="status" aria-live="polite">
+                        Alterações salvas com sucesso!
+                    </div>
+
+                    <div class="modal-actions-row">
+                        <button type="button" id="btn-cancelar-empresa" class="btn btn-outline btn-full">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            Salvar Alterações
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/orçamento.js"></script>
+    <script src="../js/gestao.js"></script>
+</body>
+</html>

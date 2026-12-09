@@ -1,0 +1,1098 @@
+/* ==========================================================================
+   Painel Principal e Novo Orçamento (app.html) — OrçaFácil
+   Utiliza tokens de variables.css e componentes base de global.css
+   ========================================================================== */
+
+.app-shell {
+    position: relative;
+}
+
+/* Cabeçalho + Abas fixos no topo */
+.app-sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--borda);
+}
+
+.app-top-header {
+    position: static;
+    border-bottom: none;
+    padding: 16px 20px 10px;
+}
+
+.btn-tema-app {
+    background: transparent;
+    border: none;
+    padding: 6px;
+    border-radius: var(--radius-input);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #57534E;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+body.dark-mode .btn-tema-app {
+    color: #F97316;
+}
+
+.btn-tema-app:hover {
+    opacity: 0.8;
+}
+
+.btn-tema-app:active {
+    transform: scale(0.94);
+}
+
+.btn-tema-app:focus-visible {
+    outline: 2px solid var(--cor-marca);
+    outline-offset: 2px;
+}
+
+/* Barra de Abas */
+.tabs-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0 12px;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 6px 12px;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--texto-secundario);
+    cursor: pointer;
+    text-align: center;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn:hover {
+    color: var(--texto-principal);
+}
+
+.tab-btn.active {
+    color: var(--cor-marca);
+    font-weight: 600;
+    border-bottom-color: var(--cor-marca);
+}
+
+/* Área principal com folga para a barra inferior fixa */
+.app-main {
+    flex: 1;
+    padding: 16px 16px 140px;
+}
+
+.app-main .card {
+    padding: 18px 16px;
+}
+
+.app-main .form-input::placeholder {
+    color: var(--texto-secundario);
+    opacity: 0.7;
+}
+
+.form-input.input-error {
+    border-color: var(--badge-recusado-txt);
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-group-last {
+    margin-bottom: 0;
+}
+
+/* Campo de busca no catálogo + Dropdown rápido */
+.search-catalog-wrapper {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.search-input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--texto-secundario);
+    pointer-events: none;
+}
+
+body.dark-mode .search-icon {
+    color: var(--cor-marca);
+}
+
+.search-input {
+    padding-left: 38px;
+}
+
+.catalog-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-input);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 25;
+}
+
+.dropdown-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--borda);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background-color: var(--cor-marca-suave);
+}
+
+.dropdown-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.dropdown-item-nome {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dropdown-item-preco {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-marca);
+    white-space: nowrap;
+}
+
+.dropdown-vazio {
+    padding: 12px;
+    font-size: 0.8125rem;
+    color: var(--texto-secundario);
+    text-align: center;
+}
+
+/* Botão tracejado "+ Adicionar Item Avulso" */
+.btn-dashed-add {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    background: transparent;
+    border: 1px dashed var(--borda);
+    border-radius: var(--radius-input);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--texto-secundario);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-dashed-add:hover {
+    border-color: var(--cor-marca);
+    color: var(--cor-marca);
+    background-color: var(--cor-marca-suave);
+}
+
+/* Lista de itens adicionados ao orçamento */
+.itens-lista {
+    margin-bottom: 14px;
+}
+
+.itens-vazio {
+    text-align: center;
+    padding: 18px 12px;
+    font-size: 0.8125rem;
+    color: var(--texto-secundario);
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+}
+
+.orc-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.orc-item:first-child {
+    padding-top: 6px;
+}
+
+.orc-item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.orc-item-nome {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    line-height: 1.35;
+}
+
+.btn-remover-item {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    border-radius: 6px;
+    color: var(--texto-secundario);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+body.dark-mode .btn-remover-item {
+    color: var(--cor-marca);
+}
+
+.btn-remover-item:hover {
+    color: var(--badge-recusado-txt);
+}
+
+.btn-remover-item:active {
+    transform: scale(0.92);
+}
+
+.orc-item-bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Badges Peça / Serviço */
+.badge-tipo {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    line-height: 1.3;
+}
+
+.badge-peca {
+    background-color: var(--cor-marca-suave);
+    color: var(--cor-marca);
+}
+
+.badge-servico {
+    background-color: rgba(120, 113, 108, 0.14);
+    color: var(--texto-secundario);
+}
+
+body.dark-mode .badge-servico {
+    background-color: var(--bg-input);
+    color: var(--texto-secundario);
+}
+
+/* Seletor de quantidade "- 1 +" */
+.qtd-stepper {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--bg-input);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-input);
+    overflow: hidden;
+}
+
+.qtd-btn {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    color: var(--texto-secundario);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.qtd-btn:hover {
+    color: var(--cor-marca);
+    background-color: var(--cor-marca-suave);
+}
+
+.qtd-valor {
+    min-width: 28px;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+}
+
+.orc-item-subtotal {
+    justify-self: end;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    white-space: nowrap;
+}
+
+.orc-extras-row {
+    margin-top: 6px;
+}
+
+/* Barra Inferior Fixa de Ação */
+.bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--borda);
+    padding: 12px 16px 16px;
+    z-index: 30;
+}
+
+.bottom-bar-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.total-label {
+    font-size: 0.875rem;
+    color: var(--texto-secundario);
+}
+
+.total-valor {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    letter-spacing: -0.02em;
+}
+
+.bottom-bar-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn-whatsapp-acao {
+    background-color: #10B981;
+    color: #FFFFFF;
+}
+
+.btn-whatsapp-acao:hover {
+    background-color: #059669;
+}
+
+/* ==========================================================================
+   Modal de Seleção de Peças / Serviços e Item Avulso (#modal-itens)
+   ========================================================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 88vh;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.modal-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+}
+
+.btn-fechar-modal {
+    background: transparent;
+    border: 1px solid var(--borda);
+    color: var(--texto-secundario);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-input);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-fechar-modal:hover {
+    border-color: var(--cor-marca);
+    color: var(--cor-marca);
+}
+
+.modal-body {
+    padding: 16px 18px 18px;
+    overflow-y: auto;
+}
+
+.modal-search-box {
+    margin-bottom: 12px;
+}
+
+.modal-catalog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.modal-catalog-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-input);
+}
+
+.modal-catalog-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.modal-catalog-nome {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    line-height: 1.3;
+}
+
+.modal-catalog-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.modal-catalog-preco {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--texto-secundario);
+}
+
+.btn-incluir-item {
+    background-color: var(--cor-marca-suave);
+    color: var(--cor-marca);
+    border: 1px solid transparent;
+    border-radius: var(--radius-input);
+    padding: 7px 11px;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-incluir-item:hover {
+    background-color: var(--cor-marca);
+    color: #FFFFFF;
+}
+
+.btn-incluir-item.adicionado {
+    background-color: var(--badge-aprovado-bg);
+    color: var(--badge-aprovado-txt);
+}
+
+.modal-avulso-section {
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
+}
+
+.modal-section-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    margin-bottom: 12px;
+}
+
+.modal-error {
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   Aba Catálogo (#tab-catalogo) e Modal de Empresa (#modal-empresa)
+   ========================================================================== */
+
+/* Seletor Segmentado 2 colunas (Peça | Serviço) */
+.segmented-control {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-input);
+    padding: 3px;
+    margin-bottom: 14px;
+}
+
+.segmented-btn {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--texto-secundario);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segmented-btn:hover {
+    color: var(--texto-principal);
+}
+
+.segmented-btn.active {
+    background-color: var(--cor-marca-suave);
+    color: var(--cor-marca);
+    font-weight: 600;
+}
+
+/* Lista de Itens Cadastrados */
+.catalogo-lista-section {
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+.catalogo-section-heading {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    margin-bottom: 12px;
+}
+
+.catalogo-itens-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-catalogo-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+}
+
+.card-catalogo-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.card-catalogo-header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.card-catalogo-nome {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    line-height: 1.35;
+}
+
+.card-catalogo-modelo,
+.item-modelo-texto {
+    font-size: 0.8125rem;
+    color: var(--texto-secundario);
+    line-height: 1.35;
+}
+
+.cat-preco-estoque-grid.single-col {
+    grid-template-columns: 1fr;
+}
+
+.card-catalogo-badges,
+.dropdown-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* Badge de quantidade em estoque (ex: 5x) */
+.badge-estoque {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    line-height: 1.3;
+    background-color: var(--badge-aprovado-bg);
+    color: var(--badge-aprovado-txt);
+    font-variant-numeric: tabular-nums;
+}
+
+.badge-estoque.baixo {
+    background-color: var(--badge-pendente-bg);
+    color: var(--badge-pendente-txt);
+}
+
+.badge-estoque.esgotado {
+    background-color: var(--badge-recusado-bg);
+    color: var(--badge-recusado-txt);
+}
+
+.orc-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.qtd-btn.limite-atingido {
+    opacity: 0.4;
+}
+
+.dropdown-item.esgotado {
+    opacity: 0.6;
+}
+
+.btn-incluir-item:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background-color: var(--badge-recusado-bg);
+    color: var(--badge-recusado-txt);
+}
+
+.btn-excluir-catalogo {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    border-radius: 6px;
+    color: var(--badge-recusado-txt);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn-excluir-catalogo:hover {
+    opacity: 0.78;
+}
+
+.btn-excluir-catalogo:active {
+    transform: scale(0.92);
+}
+
+.card-catalogo-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.card-catalogo-preco {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    white-space: nowrap;
+}
+
+.catalogo-vazio {
+    background-color: var(--bg-card);
+    border: 1px dashed var(--borda);
+    border-radius: var(--radius-card);
+    padding: 20px 16px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--texto-secundario);
+}
+
+/* Card de Atalho: Configurar Dados da Minha Empresa */
+.card-config-empresa {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.config-empresa-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-input);
+    background-color: var(--cor-marca-suave);
+    color: var(--cor-marca);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.config-empresa-texto {
+    min-width: 0;
+}
+
+.card-config-empresa:hover {
+    border-color: var(--cor-marca);
+}
+
+.card-config-empresa:active {
+    transform: scale(0.99);
+}
+
+.card-config-empresa:focus-visible {
+    outline: 2px solid var(--cor-marca);
+    outline-offset: 2px;
+}
+
+.config-empresa-title {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    line-height: 1.4;
+}
+
+.config-empresa-subtitle {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--texto-secundario);
+    margin-top: 2px;
+}
+
+/* Feedback visual de salvamento */
+.catalogo-feedback {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background-color: var(--badge-aprovado-bg);
+    color: var(--badge-aprovado-txt);
+    border: 1px solid var(--badge-aprovado-txt);
+    border-radius: var(--radius-input);
+    padding: 10px 12px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Botões do rodapé do Modal de Empresa */
+.modal-actions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+/* ==========================================================================
+   Aba Histórico (#tab-historico)
+   ========================================================================== */
+
+.historico-resumo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.resumo-card {
+    padding: 16px;
+    margin-bottom: 0;
+}
+
+.resumo-label {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--texto-secundario);
+    margin-bottom: 6px;
+}
+
+.resumo-valor {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.resumo-valor--aprovado {
+    color: #10B981;
+}
+
+.historico-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-historico {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-card);
+    padding: 16px;
+}
+
+.historico-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.historico-meta {
+    font-size: 0.8125rem;
+    color: var(--texto-secundario);
+}
+
+.badge-status {
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.badge-status:hover {
+    opacity: 0.86;
+}
+
+.badge-status:active {
+    transform: scale(0.95);
+}
+
+.badge-status--pendente {
+    background-color: var(--badge-pendente-bg);
+    color: var(--badge-pendente-txt);
+}
+
+.badge-status--aprovado {
+    background-color: var(--badge-aprovado-bg);
+    color: var(--badge-aprovado-txt);
+}
+
+.badge-status--recusado {
+    background-color: var(--badge-recusado-bg);
+    color: var(--badge-recusado-txt);
+}
+
+.historico-cliente {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    line-height: 1.35;
+    margin-bottom: 2px;
+}
+
+.historico-equipamento {
+    font-size: 0.875rem;
+    color: var(--texto-secundario);
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.historico-valor {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    margin-bottom: 12px;
+}
+
+.historico-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn-historico-acao {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border-radius: var(--radius-input);
+    border: 1px solid var(--borda);
+    background-color: var(--bg-input);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn-historico-acao:active {
+    transform: scale(0.98);
+}
+
+.btn-reabrir-pdf {
+    color: var(--texto-principal);
+}
+
+.btn-reabrir-pdf:hover {
+    border-color: var(--cor-marca);
+    color: var(--cor-marca);
+}
+
+.btn-historico-whatsapp {
+    color: #10B981;
+}
+
+.btn-historico-whatsapp:hover {
+    border-color: #10B981;
+}
+
+.historico-vazio {
+    background-color: var(--bg-card);
+    border: 1px dashed var(--borda);
+    border-radius: var(--radius-card);
+    padding: 28px 16px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--texto-secundario);
+}
+
+/* Padronização dos ícones Lucide no Painel */
+svg.lucide {
+    stroke: currentColor;
+    flex-shrink: 0;
+}
+
+.btn-tema-app svg.lucide {
+    width: 22px;
+    height: 22px;
+}
+
+.search-input-box svg.lucide.search-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.btn svg.lucide,
+.config-empresa-icon svg.lucide {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-dashed-add svg.lucide,
+.btn-fechar-modal svg.lucide,
+.btn-remover-item svg.lucide,
+.btn-excluir-catalogo svg.lucide {
+    width: 17px;
+    height: 17px;
+}
+
+.btn-historico-acao svg.lucide {
+    width: 15px;
+    height: 15px;
+}
+
+.qtd-btn svg.lucide {
+    width: 14px;
+    height: 14px;
+}
+
+@media (max-width: 360px) {
+    .form-row-2,
+    .modal-actions-row,
+    .historico-resumo-grid,
+    .historico-card-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-bar-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .app-main {
+        padding-bottom: 196px;
+    }
+}

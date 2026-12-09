@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Tela de Impressão / Geração de PDF A4 (imprimir.html) — OrçaFácil
+   Força folha estritamente branca (#FFFFFF) e texto escuro (#1C1917)
+   independentemente do tema salvo no app.
+   ========================================================================== */
+
+body.print-page {
+    background-color: var(--bg-tela);
+    min-height: 100vh;
+    padding: 24px 16px 40px;
+}
+
+.print-wrapper {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Barra de Ações Superior */
+.print-actions {
+    width: 100%;
+    max-width: 210mm;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-voltar-print {
+    background-color: var(--bg-card);
+}
+
+.print-actions svg.lucide {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    flex-shrink: 0;
+}
+
+.a4-viewport {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+/* Folha A4 (sempre clara para leitura e PDF) */
+.a4-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 18mm 20mm;
+    margin: 0 auto;
+    background-color: #FFFFFF !important;
+    color: #1C1917 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-principal);
+}
+
+/* Cabeçalho do Documento */
+.doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.doc-company {
+    max-width: 58%;
+}
+
+.doc-company-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1C1917;
+    margin-bottom: 6px;
+}
+
+.doc-info {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.doc-number {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: #1C1917;
+    margin-bottom: 6px;
+}
+
+.doc-meta {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: #57534E;
+}
+
+/* Linha divisória com detalhe laranja à esquerda */
+.doc-divider {
+    position: relative;
+    height: 1px;
+    background-color: #E7E5E4;
+    margin: 18px 0 24px;
+}
+
+.doc-divider::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 48px;
+    height: 3px;
+    background-color: #EA580C;
+    border-radius: 2px;
+}
+
+/* Seções do Documento */
+.doc-section {
+    margin-bottom: 24px;
+}
+
+.doc-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1C1917;
+    margin-bottom: 14px;
+}
+
+.doc-client-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+    margin-bottom: 14px;
+}
+
+.doc-field-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #57534E;
+    margin-bottom: 3px;
+}
+
+.doc-field-value {
+    font-size: 0.9375rem;
+    color: #1C1917;
+    line-height: 1.45;
+}
+
+.doc-equipment-row {
+    margin-bottom: 16px;
+}
+
+/* Caixa destacada de Diagnóstico / Defeito */
+.doc-diagnosis-box {
+    border: 1px solid #E7E5E4;
+    background-color: #FAFAF9;
+    padding: 12px 14px;
+    border-radius: 6px;
+}
+
+.doc-diagnosis-text {
+    font-size: 0.875rem;
+    color: #1C1917;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    margin-top: 4px;
+}
+
+/* Tabela de Itens */
+.doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.doc-table thead tr {
+    border-top: 1px solid #E7E5E4;
+    border-bottom: 1px solid #E7E5E4;
+}
+
+.doc-table th {
+    padding: 10px 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #57534E;
+    text-align: left;
+}
+
+.doc-table td {
+    padding: 12px 6px;
+    font-size: 0.875rem;
+    color: #1C1917;
+    border-bottom: 1px solid #E7E5E4;
+    vertical-align: middle;
+}
+
+.doc-table .col-desc {
+    width: 44%;
+}
+
+.doc-table .col-tipo {
+    width: 14%;
+}
+
+.doc-table .col-qtd {
+    width: 8%;
+    text-align: right;
+}
+
+.doc-table .col-unit {
+    width: 17%;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.doc-table .col-sub {
+    width: 17%;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Bloco de Totais alinhado à direita */
+.doc-totals-wrapper {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.doc-totals {
+    width: 240px;
+}
+
+.doc-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #57534E;
+    margin-bottom: 6px;
+}
+
+.doc-total-row span:last-child {
+    color: #1C1917;
+    font-weight: 500;
+}
+
+.doc-totals-divider {
+    height: 1.5px;
+    background-color: #EA580C;
+    margin: 10px 0 12px;
+}
+
+.doc-total-final {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.doc-total-final-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #1C1917;
+}
+
+.doc-total-final-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1C1917;
+    white-space: nowrap;
+}
+
+/* Rodapé: Termos de Garantia e Assinaturas */
+.doc-footer {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #E7E5E4;
+}
+
+.doc-warranty {
+    margin-bottom: 44px;
+}
+
+.doc-warranty-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #1C1917;
+    margin-bottom: 6px;
+}
+
+.doc-warranty-text {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: #57534E;
+}
+
+.doc-signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+}
+
+.doc-signature-box {
+    text-align: center;
+}
+
+.doc-signature-line {
+    border-top: 1px solid #57534E;
+    margin-bottom: 8px;
+}
+
+.doc-signature-label {
+    font-size: 0.8125rem;
+    color: #1C1917;
+}
+
+/* ==========================================================================
+   Configurações de Impressão (@media print)
+   ========================================================================== */
+@page {
+    size: A4;
+    margin: 0;
+}
+
+@media print {
+    html,
+    body,
+    body.print-page,
+    body.dark-mode.print-page {
+        background-color: #FFFFFF !important;
+        color: #1C1917 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .a4-viewport {
+        overflow: visible !important;
+        padding: 0 !important;
+    }
+
+    .a4-sheet {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+}

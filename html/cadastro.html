@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrçaFácil — Criar Cadastro</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+    <div class="app-container auth-container">
+        <header class="auth-topbar cadastro-topbar">
+            <button
+                type="button"
+                id="btn-voltar-topo"
+                class="btn-voltar-auth"
+                aria-label="Voltar"
+                title="Voltar"
+            >
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+            </button>
+
+            <a href="index.html" class="logo">Orça<span>Fácil</span></a>
+
+            <button
+                type="button"
+                id="btn-tema"
+                class="btn-tema-auth"
+                aria-label="Alternar tema claro e escuro"
+                title="Alternar tema"
+            >
+                <i data-lucide="moon" aria-hidden="true"></i>
+            </button>
+        </header>
+
+        <main class="cadastro-main">
+            <section class="cadastro-progresso" aria-label="Progresso do cadastro">
+                <span id="badge-perfil" class="perfil-badge">Perfil: Assistência Técnica</span>
+                <p id="texto-etapa" class="etapa-texto">Etapa 1 de 2 — Dados Pessoais</p>
+                <div class="progresso-trilha" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-labelledby="texto-etapa">
+                    <div id="barra-progresso" class="progresso-barra" style="width: 50%;"></div>
+                </div>
+            </section>
+
+            <!-- ETAPA 1: Dados Pessoais -->
+            <form id="form-cadastro-etapa1" class="card cadastro-card" novalidate>
+                <h1 class="cadastro-title">Crie sua conta</h1>
+                <p class="cadastro-subtitle">Comece informando seus dados básicos de acesso</p>
+
+                <div class="form-group">
+                    <label for="cad-nome" class="form-label">Nome Completo</label>
+                    <input
+                        type="text"
+                        id="cad-nome"
+                        name="nome"
+                        class="form-input"
+                        placeholder="Ex: Pedro Marques"
+                        autocomplete="name"
+                        minlength="3"
+                        required
+                    >
+                    <p id="erro-cad-nome" class="form-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="cad-nascimento" class="form-label">Data de Nascimento</label>
+                    <input
+                        type="text"
+                        id="cad-nascimento"
+                        name="nascimento"
+                        class="form-input"
+                        placeholder="dd/mm/aaaa"
+                        inputmode="numeric"
+                        maxlength="10"
+                        autocomplete="bday"
+                        required
+                    >
+                    <p class="form-helper">Necessário ter 18 anos ou mais</p>
+                    <p id="erro-cad-nascimento" class="form-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="cad-email" class="form-label">E-mail</label>
+                    <input
+                        type="email"
+                        id="cad-email"
+                        name="email"
+                        class="form-input"
+                        placeholder="seuemail@exemplo.com"
+                        autocomplete="email"
+                        required
+                    >
+                    <p id="erro-cad-email" class="form-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="cad-senha" class="form-label">Senha</label>
+                    <div class="input-password-wrapper">
+                        <input
+                            type="password"
+                            id="cad-senha"
+                            name="senha"
+                            class="form-input input-password"
+                            placeholder="Mínimo 6 caracteres"
+                            autocomplete="new-password"
+                            minlength="6"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="btn-toggle-senha"
+                            data-toggle-password="cad-senha"
+                            aria-label="Mostrar senha"
+                            aria-pressed="false"
+                        >
+                            <i data-lucide="eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <p id="erro-cad-senha" class="form-error" role="alert"></p>
+                </div>
+
+                <div class="form-group cadastro-last-group">
+                    <label for="cad-confirmar-senha" class="form-label">Confirmar Senha</label>
+                    <div class="input-password-wrapper">
+                        <input
+                            type="password"
+                            id="cad-confirmar-senha"
+                            name="confirmarSenha"
+                            class="form-input input-password"
+                            placeholder="Repita sua senha"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="btn-toggle-senha"
+                            data-toggle-password="cad-confirmar-senha"
+                            aria-label="Mostrar confirmação de senha"
+                            aria-pressed="false"
+                        >
+                            <i data-lucide="eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <p id="erro-cad-confirmar-senha" class="form-error" role="alert"></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Continuar →</button>
+            </form>
+
+            <!-- ETAPA 2: Dados Profissionais -->
+            <form id="form-cadastro-etapa2" class="card cadastro-card hidden" novalidate>
+                <h1 class="cadastro-title">Dados do seu negócio</h1>
+                <p class="cadastro-subtitle">Essas informações sairão no cabeçalho dos seus orçamentos em PDF</p>
+
+                <div class="form-group">
+                    <label for="cad-empresa" class="form-label">Nome da Oficina / Assistência</label>
+                    <input
+                        type="text"
+                        id="cad-empresa"
+                        name="empresa"
+                        class="form-input"
+                        placeholder="Ex: TechFix Assistência (opcional)"
+                        autocomplete="organization"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cad-whatsapp" class="form-label">WhatsApp Comercial</label>
+                    <input
+                        type="tel"
+                        id="cad-whatsapp"
+                        name="whatsapp"
+                        class="form-input"
+                        placeholder="(79) 99999-9999"
+                        inputmode="numeric"
+                        maxlength="15"
+                        autocomplete="tel"
+                        required
+                    >
+                    <p id="erro-cad-whatsapp" class="form-error" role="alert"></p>
+                </div>
+
+                <div class="form-group cadastro-last-group">
+                    <label for="cad-documento" class="form-label">CPF ou CNPJ</label>
+                    <input
+                        type="text"
+                        id="cad-documento"
+                        name="documento"
+                        class="form-input"
+                        placeholder="000.000.000-00 ou 00.000.000/0001-00"
+                        inputmode="numeric"
+                        maxlength="18"
+                        required
+                    >
+                    <p id="erro-cad-documento" class="form-error" role="alert"></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Concluir Cadastro</button>
+
+                <div class="cadastro-voltar-wrapper">
+                    <button type="button" id="btn-voltar-etapa1" class="btn-link-voltar">
+                        <i data-lucide="arrow-left" aria-hidden="true"></i>
+                        <span>Voltar para dados pessoais</span>
+                    </button>
+                </div>
+            </form>
+
+            <footer id="cad-footer" class="auth-footer">
+                <p>Já possui uma conta? <a href="index.html" class="auth-footer-link">Fazer login</a></p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
