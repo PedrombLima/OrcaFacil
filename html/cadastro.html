@@ -18,10 +18,7 @@
                 aria-label="Voltar"
                 title="Voltar"
             >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
             </button>
 
             <a href="index.html" class="logo">Orça<span>Fácil</span></a>
@@ -33,9 +30,7 @@
                 aria-label="Alternar tema claro e escuro"
                 title="Alternar tema"
             >
-                <svg id="icone-tema" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
+                <i data-lucide="moon" aria-hidden="true"></i>
             </button>
         </header>
 
@@ -119,10 +114,7 @@
                             aria-label="Mostrar senha"
                             aria-pressed="false"
                         >
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
+                            <i data-lucide="eye" aria-hidden="true"></i>
                         </button>
                     </div>
                     <p id="erro-cad-senha" class="form-error" role="alert"></p>
@@ -147,10 +139,7 @@
                             aria-label="Mostrar confirmação de senha"
                             aria-pressed="false"
                         >
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
+                            <i data-lucide="eye" aria-hidden="true"></i>
                         </button>
                     </div>
                     <p id="erro-cad-confirmar-senha" class="form-error" role="alert"></p>
@@ -211,7 +200,8 @@
 
                 <div class="cadastro-voltar-wrapper">
                     <button type="button" id="btn-voltar-etapa1" class="btn-link-voltar">
-                        ← Voltar para dados pessoais
+                        <i data-lucide="arrow-left" aria-hidden="true"></i>
+                        <span>Voltar para dados pessoais</span>
                     </button>
                 </div>
             </form>
@@ -222,6 +212,7 @@
         </main>
     </div>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="../js/config.js"></script>
     <script src="../js/auth.js"></script>
 </body>

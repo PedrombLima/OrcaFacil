@@ -21,9 +21,7 @@
                     aria-label="Alternar tema claro e escuro"
                     title="Alternar tema"
                 >
-                    <svg id="icone-tema" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
+                    <i data-lucide="moon" aria-hidden="true"></i>
                 </button>
             </header>
 
@@ -126,10 +124,7 @@
 
                     <div class="search-catalog-wrapper">
                         <div class="search-input-box">
-                            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg>
+                            <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
                             <input
                                 type="text"
                                 id="busca-catalogo"
@@ -142,7 +137,8 @@
                     </div>
 
                     <button type="button" id="btn-abrir-modal-itens" class="btn-dashed-add">
-                        + Adicionar Item Avulso
+                        <i data-lucide="plus" aria-hidden="true"></i>
+                        <span>Adicionar Item Avulso</span>
                     </button>
 
                     <div id="lista-itens-orcamento" class="itens-lista">
@@ -280,8 +276,13 @@
 
                 <!-- Card de Atalho: Configurar Dados da Minha Empresa -->
                 <button type="button" id="btn-abrir-modal-empresa" class="card-config-empresa">
-                    <span class="config-empresa-title">Configurar Dados da Minha Empresa</span>
-                    <span class="config-empresa-subtitle">(Cabeçalho e Garantia do PDF)</span>
+                    <span class="config-empresa-icon" aria-hidden="true">
+                        <i data-lucide="building-2"></i>
+                    </span>
+                    <span class="config-empresa-texto">
+                        <span class="config-empresa-title">Configurar Dados da Minha Empresa</span>
+                        <span class="config-empresa-subtitle">(Cabeçalho e Garantia do PDF)</span>
+                    </span>
                 </button>
                 <div id="feedback-empresa-salva" class="catalogo-feedback hidden" role="status" aria-live="polite">
                     Dados da empresa atualizados com sucesso!
@@ -317,10 +318,12 @@
 
             <div class="bottom-bar-actions">
                 <button type="button" id="btn-gerar-pdf" class="btn btn-primary btn-full">
-                    Gerar PDF
+                    <i data-lucide="file-text" aria-hidden="true"></i>
+                    <span>Gerar PDF</span>
                 </button>
                 <button type="button" id="btn-enviar-whatsapp" class="btn btn-whatsapp-acao btn-full">
-                    Enviar WhatsApp
+                    <i data-lucide="message-circle" aria-hidden="true"></i>
+                    <span>Enviar WhatsApp</span>
                 </button>
             </div>
         </footer>
@@ -332,16 +335,13 @@
             <div class="modal-header">
                 <h2 id="titulo-modal-itens" class="modal-title">Selecionar Peça / Serviço</h2>
                 <button type="button" id="btn-fechar-modal" class="btn-fechar-modal" aria-label="Fechar modal">
-                    ✕
+                    <i data-lucide="x" aria-hidden="true"></i>
                 </button>
             </div>
 
             <div class="modal-body">
                 <div class="search-input-box modal-search-box">
-                    <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
+                    <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
                     <input
                         type="text"
                         id="modal-busca-catalogo"
@@ -409,7 +409,7 @@
             <div class="modal-header">
                 <h2 id="titulo-modal-empresa" class="modal-title">Configurar Dados da Minha Empresa</h2>
                 <button type="button" id="btn-fechar-modal-empresa" class="btn-fechar-modal" aria-label="Fechar modal">
-                    ✕
+                    <i data-lucide="x" aria-hidden="true"></i>
                 </button>
             </div>
 
@@ -478,6 +478,7 @@
         </div>
     </div>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="../js/config.js"></script>
     <script src="../js/orçamento.js"></script>
     <script src="../js/gestao.js"></script>

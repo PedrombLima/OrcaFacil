@@ -13,10 +13,12 @@
         <!-- Barra de Ações Superior (oculta na impressão) -->
         <header class="print-actions no-print">
             <a href="app.html" class="btn btn-outline btn-voltar-print">
-                ← Voltar para o painel
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Voltar para o painel</span>
             </a>
             <button type="button" id="btn-imprimir" class="btn btn-primary">
-                Imprimir / Salvar PDF
+                <i data-lucide="printer" aria-hidden="true"></i>
+                <span>Imprimir / Salvar PDF</span>
             </button>
         </header>
 
@@ -126,6 +128,7 @@
         </div>
     </div>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="../js/config.js"></script>
     <script src="../js/print.js"></script>
 </body>

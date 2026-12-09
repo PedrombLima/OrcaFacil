@@ -6,31 +6,11 @@ if (!USUARIO_ATUAL) {
   window.location.replace('index.html');
 }
 
-const ICONE_LUA_APP = `
-  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-`;
-
-const ICONE_SOL_APP = `
-  <circle cx="12" cy="12" r="5"></circle>
-  <line x1="12" y1="1" x2="12" y2="3"></line>
-  <line x1="12" y1="21" x2="12" y2="23"></line>
-  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-  <line x1="1" y1="12" x2="3" y2="12"></line>
-  <line x1="21" y1="12" x2="23" y2="12"></line>
-  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-`;
-
-const ICONE_LIXEIRA = `
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <polyline points="3 6 5 6 21 6"></polyline>
-    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-    <path d="M10 11v6"></path>
-    <path d="M14 11v6"></path>
-    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
-  </svg>
-`;
+function renderizarIconesApp() {
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+}
 
 function escapeHtml(texto) {
   return String(texto ?? '')
@@ -53,11 +33,10 @@ function aplicarMascaraTelefone(valor) {
 }
 
 function atualizarIconeTemaApp(isDark) {
-  const iconeTema = document.getElementById('icone-tema');
   const btnTema = document.getElementById('btn-tema');
-  if (!iconeTema || !btnTema) return;
+  if (!btnTema) return;
 
-  iconeTema.innerHTML = isDark ? ICONE_SOL_APP : ICONE_LUA_APP;
+  btnTema.innerHTML = `<i data-lucide="${isDark ? 'sun' : 'moon'}" aria-hidden="true"></i>`;
   btnTema.setAttribute(
     'aria-label',
     isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro'
@@ -66,6 +45,7 @@ function atualizarIconeTemaApp(isDark) {
     'title',
     isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro'
   );
+  renderizarIconesApp();
 }
 
 const ESTOQUE_PADRAO_LEGADO = 5;
@@ -372,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 aria-label="Remover ${escapeHtml(item.nome)}"
                 title="Remover item"
               >
-                ${ICONE_LIXEIRA}
+                <i data-lucide="trash-2" aria-hidden="true"></i>
               </button>
             </div>
             <div class="orc-item-bottom">
@@ -384,7 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   data-action="dec"
                   data-index="${index}"
                   aria-label="Diminuir quantidade"
-                >−</button>
+                ><i data-lucide="minus" aria-hidden="true"></i></button>
                 <span class="qtd-valor valor-tabular">${item.qtd}</span>
                 <button
                   type="button"
@@ -393,7 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   data-index="${index}"
                   aria-label="Aumentar quantidade"
                   title="${noLimite ? 'Limite de estoque atingido' : 'Aumentar quantidade'}"
-                >+</button>
+                ><i data-lucide="plus" aria-hidden="true"></i></button>
               </div>
               <span class="orc-item-subtotal valor-tabular">${formatarMoeda(subtotalItem)}</span>
             </div>
@@ -402,6 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
       })
       .join('');
 
+    renderizarIconesApp();
     atualizarTotalGeral();
   }
 
@@ -513,6 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .join('');
 
     dropdownCatalogo.classList.remove('hidden');
+    renderizarIconesApp();
   }
 
   inputBuscaCatalogo?.addEventListener('input', () => {
@@ -609,6 +591,8 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
       })
       .join('');
+
+    renderizarIconesApp();
   }
 
   function abrirModalItens() {
@@ -883,6 +867,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.open(urlWhatsapp, '_blank', 'noopener,noreferrer');
   });
 
-  // Inicialização visual do total
+  // Inicialização visual do total e ícones Lucide
   atualizarTotalGeral();
+  renderizarIconesApp();
 });

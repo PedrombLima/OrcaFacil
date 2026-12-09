@@ -3,15 +3,11 @@
 (() => {
   const ESTOQUE_PADRAO_MIGRACAO = 5;
 
-  const ICONE_LIXEIRA_CAT = `
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="3 6 5 6 21 6"></polyline>
-      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-      <path d="M10 11v6"></path>
-      <path d="M14 11v6"></path>
-      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
-    </svg>
-  `;
+  function renderizarIconesGestao() {
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  }
 
   function escaparTexto(texto) {
     return String(texto ?? '')
@@ -300,7 +296,7 @@
                   aria-label="Excluir ${escaparTexto(item.nome)}"
                   title="Excluir item"
                 >
-                  ${ICONE_LIXEIRA_CAT}
+                  <i data-lucide="trash-2" aria-hidden="true"></i>
                 </button>
               </div>
               <div class="card-catalogo-bottom">
@@ -314,6 +310,8 @@
           `;
         })
         .join('');
+
+      renderizarIconesGestao();
     }
 
     // Adicionar novo item no catálogo
@@ -641,20 +639,24 @@
                   class="btn-historico-acao btn-reabrir-pdf"
                   data-pdf-id="${escaparTexto(orc.id)}"
                 >
-                  Reabrir PDF
+                  <i data-lucide="file-text" aria-hidden="true"></i>
+                  <span>Reabrir PDF</span>
                 </button>
                 <button
                   type="button"
                   class="btn-historico-acao btn-historico-whatsapp"
                   data-whatsapp-id="${escaparTexto(orc.id)}"
                 >
-                  WhatsApp
+                  <i data-lucide="message-circle" aria-hidden="true"></i>
+                  <span>WhatsApp</span>
                 </button>
               </div>
             </article>
           `;
         })
         .join('');
+
+      renderizarIconesGestao();
     }
 
     // Delegação de eventos nos cards do Histórico (status, Reabrir PDF e WhatsApp)

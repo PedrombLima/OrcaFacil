@@ -1,39 +1,16 @@
-// Lógica da Tela de Login — OrçaFácil
+// Lógica de Autenticação, Onboarding, Cadastro e Recuperação — OrçaFácil
 
-const ICONE_LUA = `
-  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-`;
-
-const ICONE_SOL = `
-  <circle cx="12" cy="12" r="5"></circle>
-  <line x1="12" y1="1" x2="12" y2="3"></line>
-  <line x1="12" y1="21" x2="12" y2="23"></line>
-  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-  <line x1="1" y1="12" x2="3" y2="12"></line>
-  <line x1="21" y1="12" x2="23" y2="12"></line>
-  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-`;
-
-const ICONE_OLHO_ABERTO = `
-  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-  <circle cx="12" cy="12" r="3"></circle>
-`;
-
-const ICONE_OLHO_FECHADO = `
-  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
-  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
-  <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
-  <line x1="1" y1="1" x2="23" y2="23"></line>
-`;
+function renderizarIconesLucide() {
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+}
 
 function atualizarIconeTema(isDark) {
-  const iconeTema = document.getElementById('icone-tema');
   const btnTema = document.getElementById('btn-tema');
-  if (!iconeTema || !btnTema) return;
+  if (!btnTema) return;
 
-  iconeTema.innerHTML = isDark ? ICONE_SOL : ICONE_LUA;
+  btnTema.innerHTML = `<i data-lucide="${isDark ? 'sun' : 'moon'}" aria-hidden="true"></i>`;
   btnTema.setAttribute(
     'aria-label',
     isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro'
@@ -42,6 +19,7 @@ function atualizarIconeTema(isDark) {
     'title',
     isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro'
   );
+  renderizarIconesLucide();
 }
 
 function exibirErro(inputEl, erroEl, mensagem) {
@@ -144,11 +122,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const erroEmail = document.getElementById('erro-email');
   const erroSenha = document.getElementById('erro-senha');
   const btnToggleSenha = document.getElementById('btn-toggle-senha');
-  const iconeOlho = document.getElementById('icone-olho');
 
-  // 1. Sincronizar ícone do tema salvo ao carregar
+  // 1. Sincronizar ícone do tema salvo ao carregar e renderizar ícones Lucide
   const temaSalvo = localStorage.getItem(STORAGE_KEYS.TEMA) || 'light';
   atualizarIconeTema(temaSalvo === 'dark');
+  renderizarIconesLucide();
 
   btnTema?.addEventListener('click', () => {
     const isDark = alternarTema();
@@ -159,23 +137,24 @@ document.addEventListener('DOMContentLoaded', () => {
   btnToggleSenha?.addEventListener('click', () => {
     const mostrar = inputSenha.type === 'password';
     inputSenha.type = mostrar ? 'text' : 'password';
-    iconeOlho.innerHTML = mostrar ? ICONE_OLHO_FECHADO : ICONE_OLHO_ABERTO;
+    btnToggleSenha.innerHTML = `<i data-lucide="${mostrar ? 'eye-off' : 'eye'}" aria-hidden="true"></i>`;
     btnToggleSenha.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
     btnToggleSenha.setAttribute('aria-pressed', String(mostrar));
+    renderizarIconesLucide();
   });
 
   document.querySelectorAll('[data-toggle-password]').forEach((botao) => {
     botao.addEventListener('click', () => {
       const alvoId = botao.getAttribute('data-toggle-password');
       const campo = document.getElementById(alvoId);
-      const svg = botao.querySelector('svg');
-      if (!campo || !svg) return;
+      if (!campo) return;
 
       const mostrar = campo.type === 'password';
       campo.type = mostrar ? 'text' : 'password';
-      svg.innerHTML = mostrar ? ICONE_OLHO_FECHADO : ICONE_OLHO_ABERTO;
+      botao.innerHTML = `<i data-lucide="${mostrar ? 'eye-off' : 'eye'}" aria-hidden="true"></i>`;
       botao.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
       botao.setAttribute('aria-pressed', String(mostrar));
+      renderizarIconesLucide();
     });
   });
 

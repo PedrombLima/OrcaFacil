@@ -169,4 +169,8 @@ document.addEventListener('DOMContentLoaded', () => {
   btnImprimir?.addEventListener('click', () => {
     window.print();
   });
+
+  if (window.lucide) {
+    lucide.createIcons();
+  }
 });
