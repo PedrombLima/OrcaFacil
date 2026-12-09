@@ -844,9 +844,180 @@ body.dark-mode .badge-servico {
     margin-top: 6px;
 }
 
+/* ==========================================================================
+   Aba Histórico (#tab-historico)
+   ========================================================================== */
+
+.historico-resumo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.resumo-card {
+    padding: 16px;
+    margin-bottom: 0;
+}
+
+.resumo-label {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--texto-secundario);
+    margin-bottom: 6px;
+}
+
+.resumo-valor {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.resumo-valor--aprovado {
+    color: #10B981;
+}
+
+.historico-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-historico {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-card);
+    padding: 16px;
+}
+
+.historico-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.historico-meta {
+    font-size: 0.8125rem;
+    color: var(--texto-secundario);
+}
+
+.badge-status {
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.badge-status:hover {
+    opacity: 0.86;
+}
+
+.badge-status:active {
+    transform: scale(0.95);
+}
+
+.badge-status--pendente {
+    background-color: var(--badge-pendente-bg);
+    color: var(--badge-pendente-txt);
+}
+
+.badge-status--aprovado {
+    background-color: var(--badge-aprovado-bg);
+    color: var(--badge-aprovado-txt);
+}
+
+.badge-status--recusado {
+    background-color: var(--badge-recusado-bg);
+    color: var(--badge-recusado-txt);
+}
+
+.historico-cliente {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    line-height: 1.35;
+    margin-bottom: 2px;
+}
+
+.historico-equipamento {
+    font-size: 0.875rem;
+    color: var(--texto-secundario);
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.historico-valor {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    margin-bottom: 12px;
+}
+
+.historico-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn-historico-acao {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--radius-input);
+    border: 1px solid var(--borda);
+    background-color: var(--bg-input);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn-historico-acao:active {
+    transform: scale(0.98);
+}
+
+.btn-reabrir-pdf {
+    color: var(--texto-principal);
+}
+
+.btn-reabrir-pdf:hover {
+    border-color: var(--cor-marca);
+    color: var(--cor-marca);
+}
+
+.btn-historico-whatsapp {
+    color: #10B981;
+}
+
+.btn-historico-whatsapp:hover {
+    border-color: #10B981;
+}
+
+.historico-vazio {
+    background-color: var(--bg-card);
+    border: 1px dashed var(--borda);
+    border-radius: var(--radius-card);
+    padding: 28px 16px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--texto-secundario);
+}
+
 @media (max-width: 360px) {
     .form-row-2,
-    .modal-actions-row {
+    .modal-actions-row,
+    .historico-resumo-grid,
+    .historico-card-actions {
         grid-template-columns: 1fr;
     }
 
