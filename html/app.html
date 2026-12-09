@@ -288,8 +288,24 @@
                 </div>
             </section>
 
-            <!-- ABA 3: Histórico (preparada para as próximas branches) -->
-            <section id="tab-historico" class="hidden" role="tabpanel" aria-labelledby="btn-tab-historico"></section>
+            <!-- ABA 3: Histórico -->
+            <section id="tab-historico" class="hidden" role="tabpanel" aria-labelledby="btn-tab-historico">
+                <!-- Cards de Resumo Financeiro -->
+                <div class="historico-resumo-grid">
+                    <article class="card resumo-card">
+                        <span class="resumo-label">Total Orçado</span>
+                        <strong id="hist-total-orcado" class="resumo-valor valor-tabular">R$ 0,00</strong>
+                    </article>
+
+                    <article class="card resumo-card">
+                        <span class="resumo-label">Total Aprovado</span>
+                        <strong id="hist-total-aprovado" class="resumo-valor resumo-valor--aprovado valor-tabular">R$ 0,00</strong>
+                    </article>
+                </div>
+
+                <!-- Lista de Orçamentos Emitidos -->
+                <div id="lista-historico" class="historico-lista"></div>
+            </section>
         </main>
 
         <!-- Barra Inferior Fixa de Ação -->

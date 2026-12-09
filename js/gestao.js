@@ -484,9 +484,222 @@
       }, 650);
     });
 
+    // ======================================================================
+    // Aba Histórico (#tab-historico)
+    // ======================================================================
+    const totalOrcadoEl = document.getElementById('hist-total-orcado');
+    const totalAprovadoEl = document.getElementById('hist-total-aprovado');
+    const listaHistoricoEl = document.getElementById('lista-historico');
+    const btnTabHistorico = document.querySelector('.tab-btn[data-tab="historico"]');
+
+    const CICLO_STATUS = ['Pendente', 'Aprovado', 'Recusado'];
+
+    function obterOrcamentosSalvos() {
+      const lista = OrcaStorage.get(STORAGE_KEYS.ORCAMENTOS, []);
+      return Array.isArray(lista) ? lista : [];
+    }
+
+    function classeStatusBadge(status) {
+      if (status === 'Aprovado') return 'aprovado';
+      if (status === 'Recusado') return 'recusado';
+      return 'pendente';
+    }
+
+    function formatarDataRelativa(dataStr) {
+      const texto = String(dataStr || '').trim();
+      const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(texto);
+      if (!match) return texto || 'Hoje';
+
+      const dia = Number(match[1]);
+      const mes = Number(match[2]);
+      const ano = Number(match[3]);
+      const dataItem = new Date(ano, mes - 1, dia);
+      dataItem.setHours(0, 0, 0, 0);
+
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+
+      const diffDias = Math.round((hoje.getTime() - dataItem.getTime()) / (1000 * 60 * 60 * 24));
+      if (diffDias === 0) return 'Hoje';
+      if (diffDias === 1) return 'Ontem';
+
+      return `${match[1]}/${match[2]}`;
+    }
+
+    function montarUrlWhatsappHistorico(orcamento) {
+      const usuario = OrcaStorage.get(STORAGE_KEYS.USUARIO) || {};
+      const ramo = usuario.ramo && NICHOS_CONFIG[usuario.ramo] ? usuario.ramo : 'assistencia';
+      const nichoConfig = NICHOS_CONFIG[ramo];
+
+      const nomeEmpresa = usuario.empresa?.nome || usuario.nome || 'OrçaFácil';
+      const garantia = usuario.empresa?.garantia || nichoConfig.garantiaPadrao;
+      const numero = String(orcamento.numero || '001').padStart(3, '0');
+      const dataEmissao = orcamento.data || new Date().toLocaleDateString('pt-BR');
+      const validadeDias = Number(orcamento.validadeDias) || 7;
+
+      const linhas = [
+        `*${nomeEmpresa}*`,
+        `📋 *Orçamento #${numero}* (${dataEmissao})`,
+        '',
+        `*Cliente:* ${orcamento.cliente?.nome || 'Não informado'}`
+      ];
+
+      if (orcamento.equipamento) {
+        linhas.push(`*${nichoConfig.labelEquipamento}:* ${orcamento.equipamento}`);
+      }
+      if (orcamento.defeito) {
+        linhas.push(`*Defeito Relatado:* ${orcamento.defeito}`);
+      }
+
+      const itens = Array.isArray(orcamento.itens) ? orcamento.itens : [];
+      if (itens.length > 0) {
+        linhas.push('', '*Itens do Orçamento:*');
+        itens.forEach((item) => {
+          const qtd = Number(item.qtd) || 1;
+          const preco = Number(item.preco) || 0;
+          const tipoRotulo = item.tipo || rotuloCategoria(resolverCategoria(item));
+          linhas.push(`• ${qtd}x ${item.nome} (${tipoRotulo}) — ${formatarMoeda(preco * qtd)}`);
+        });
+      }
+
+      const desconto = Math.max(0, Number(orcamento.desconto) || 0);
+      if (desconto > 0) {
+        linhas.push('', `*Desconto:* -${formatarMoeda(desconto)}`);
+      }
+
+      linhas.push(
+        `*Total Geral:* ${formatarMoeda(orcamento.total)}`,
+        `*Validade:* ${validadeDias} ${validadeDias === 1 ? 'dia' : 'dias'}`,
+        '',
+        `_${garantia}_`
+      );
+
+      const textoCodificado = encodeURIComponent(linhas.join('\n'));
+      const digitos = String(orcamento.cliente?.whatsapp || '').replace(/\D/g, '');
+
+      if (digitos.length >= 10) {
+        const telefoneComDdi = digitos.startsWith('55') ? digitos : `55${digitos}`;
+        return `https://wa.me/${telefoneComDdi}?text=${textoCodificado}`;
+      }
+
+      return `https://wa.me/?text=${textoCodificado}`;
+    }
+
+    function renderizarHistorico() {
+      if (!listaHistoricoEl) return;
+
+      const orcamentos = obterOrcamentosSalvos();
+
+      const totalOrcado = orcamentos.reduce((acc, item) => acc + (Number(item.total) || 0), 0);
+      const totalAprovado = orcamentos
+        .filter((item) => item.status === 'Aprovado')
+        .reduce((acc, item) => acc + (Number(item.total) || 0), 0);
+
+      if (totalOrcadoEl) totalOrcadoEl.textContent = formatarMoeda(totalOrcado);
+      if (totalAprovadoEl) totalAprovadoEl.textContent = formatarMoeda(totalAprovado);
+
+      if (orcamentos.length === 0) {
+        listaHistoricoEl.innerHTML =
+          '<p class="historico-vazio">Nenhum orçamento emitido ainda.</p>';
+        return;
+      }
+
+      // Ordena do mais recente para o mais antigo
+      const ordenados = [...orcamentos].sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
+
+      listaHistoricoEl.innerHTML = ordenados
+        .map((orc) => {
+          const numero = String(orc.numero || '001').padStart(3, '0');
+          const dataRel = formatarDataRelativa(orc.data);
+          const statusAtual = CICLO_STATUS.includes(orc.status) ? orc.status : 'Pendente';
+          const statusClasse = classeStatusBadge(statusAtual);
+          const nomeCliente = orc.cliente?.nome || 'Cliente não informado';
+          const equipamento = orc.equipamento || 'Equipamento não informado';
+
+          return `
+            <article class="card-historico">
+              <div class="historico-card-top">
+                <span class="historico-meta">#${escaparTexto(numero)} • ${escaparTexto(dataRel)}</span>
+                <button
+                  type="button"
+                  class="badge-status badge-status--${statusClasse}"
+                  data-status-id="${escaparTexto(orc.id)}"
+                  title="Clique para alterar o status"
+                  aria-label="Status ${statusAtual}. Clique para alterar."
+                >
+                  ${statusAtual}
+                </button>
+              </div>
+
+              <h3 class="historico-cliente">${escaparTexto(nomeCliente)}</h3>
+              <p class="historico-equipamento">${escaparTexto(equipamento)}</p>
+              <p class="historico-valor valor-tabular">${formatarMoeda(orc.total)}</p>
+
+              <div class="historico-card-actions">
+                <button
+                  type="button"
+                  class="btn-historico-acao btn-reabrir-pdf"
+                  data-pdf-id="${escaparTexto(orc.id)}"
+                >
+                  Reabrir PDF
+                </button>
+                <button
+                  type="button"
+                  class="btn-historico-acao btn-historico-whatsapp"
+                  data-whatsapp-id="${escaparTexto(orc.id)}"
+                >
+                  WhatsApp
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Delegação de eventos nos cards do Histórico (status, Reabrir PDF e WhatsApp)
+    listaHistoricoEl?.addEventListener('click', (event) => {
+      const btnStatus = event.target.closest('[data-status-id]');
+      if (btnStatus) {
+        const idAlvo = btnStatus.dataset.statusId;
+        const orcamentos = obterOrcamentosSalvos();
+        const item = orcamentos.find((o) => String(o.id) === String(idAlvo));
+        if (!item) return;
+
+        const idxAtual = CICLO_STATUS.indexOf(item.status);
+        item.status = CICLO_STATUS[(idxAtual + 1) % CICLO_STATUS.length];
+
+        OrcaStorage.set(STORAGE_KEYS.ORCAMENTOS, orcamentos);
+        renderizarHistorico();
+        return;
+      }
+
+      const btnPdf = event.target.closest('[data-pdf-id]');
+      if (btnPdf) {
+        const idAlvo = btnPdf.dataset.pdfId;
+        sessionStorage.setItem('orcamento_impressao_id', String(idAlvo));
+        window.location.href = 'imprimir.html';
+        return;
+      }
+
+      const btnWhatsapp = event.target.closest('[data-whatsapp-id]');
+      if (btnWhatsapp) {
+        const idAlvo = btnWhatsapp.dataset.whatsappId;
+        const orcamento = obterOrcamentosSalvos().find((o) => String(o.id) === String(idAlvo));
+        if (!orcamento) return;
+
+        const url = montarUrlWhatsappHistorico(orcamento);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    });
+
+    // Sincronização imediata ao clicar na aba Histórico
+    btnTabHistorico?.addEventListener('click', renderizarHistorico);
+
     // Inicialização
     definirCategoriaSelecionada('peca');
     renderizarCatalogo();
+    renderizarHistorico();
     window.addEventListener('catalogoAtualizado', renderizarCatalogo);
   });
 })();
