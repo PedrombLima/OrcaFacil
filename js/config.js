@@ -60,6 +60,42 @@ function formatarMoeda(valor) {
   });
 }
 
+// Conta comercial B2B pré-provisionada para demonstração (MVP fechado)
+const CONTA_PROVISIONADA_DEMO = {
+  nome: 'TechFix Assistência Especializada',
+  email: 'contato@techfixaracaju.com.br',
+  senha: '123456',
+  ramo: 'assistencia',
+  plano: 'trial_30_dias',
+  empresa: {
+    nome: 'TechFix Assistência Especializada',
+    documento: '48.123.456/0001-89',
+    whatsapp: '(79) 99876-5432',
+    endereco: 'Av. Hermes Fontes, 1420 - Aracaju/SE',
+    garantia: NICHOS_CONFIG.assistencia.garantiaPadrao
+  }
+};
+
+// Provisionamento automático da conta demo e catálogo padrão (sem sobrescrever alterações do usuário)
+function inicializarContaProvisionada() {
+  if (!OrcaStorage.get(STORAGE_KEYS.USUARIO)) {
+    OrcaStorage.set(STORAGE_KEYS.USUARIO, {
+      ...CONTA_PROVISIONADA_DEMO,
+      empresa: { ...CONTA_PROVISIONADA_DEMO.empresa }
+    });
+  }
+
+  if (localStorage.getItem(STORAGE_KEYS.CATALOGO) === null) {
+    OrcaStorage.set(STORAGE_KEYS.CATALOGO, NICHOS_CONFIG.assistencia.catalogoInicial);
+  }
+
+  if (localStorage.getItem(STORAGE_KEYS.ORCAMENTOS) === null) {
+    OrcaStorage.set(STORAGE_KEYS.ORCAMENTOS, []);
+  }
+}
+
+inicializarContaProvisionada();
+
 // Controle global do Tema Claro / Escuro (carrega automático em todas as páginas)
 function aplicarTemaSalvo() {
   const tema = localStorage.getItem(STORAGE_KEYS.TEMA) || 'light';
